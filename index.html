@@ -72,3 +72,49 @@
   </script>
 </body>
 </html>
+"""Конфигурация проекта «Тг бот — мини приложение казино»."""
+
+import os
+from dataclasses import dataclass
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def _int_env(name: str, default: int) -> int:
+    """Безопасно читает целое число из переменных окружения."""
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+@dataclass
+class Config:
+    bot_token: str = os.getenv("BOT_TOKEN", "").strip()
+    webapp_url: str = os.getenv("WEBAPP_URL", "https://example.com").strip()
+    host: str = os.getenv("HOST", "0.0.0.0").strip()
+    port: int = _int_env("PORT", 8080)
+    db_path: str = os.getenv("DB_PATH", "casino.db")
+
+    start_balance: int = _int_env("START_BALANCE", 1000)
+    daily_bonus: int = _int_env("DAILY_BONUS", 500)
+    min_bet: int = _int_env("MIN_BET", 10)
+    max_bet: int = _int_env("MAX_BET", 10000)
+    currency: str = os.getenv("CURRENCY", "⭐")
+
+    @property
+    def webapp_link(self) -> str:
+        """Ссылка на мини-приложение (со слэшем на конце)."""
+        return f"{self.webapp_url.rstrip('/')}/"
+
+    def money(self, amount: int) -> str:
+        """Красивое форматирование суммы."""
+        return f"{amount:,}".replace(",", " ") + f" {self.currency}"
+
+
+config = Config()
