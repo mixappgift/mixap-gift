@@ -1,43 +1,43 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MixApGift</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
-    body { background: #070709; color: #fff; padding: 14px; user-select: none; }
-    .wrap { max-width: 440px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #101015; border: 1px solid #ffd700; border-radius: 16px; box-shadow: 0 0 14px rgba(255,215,0,0.4); margin-bottom: 16px; }
-    .logo { font-size: 22px; font-weight: 900; color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.8); }
-    .bal-box { display: flex; align-items: center; gap: 8px; }
-    .bal { background: #181820; border: 1px solid #ffd700; padding: 6px 12px; border-radius: 10px; font-weight: 800; color: #ffd700; }
-    .add { background: #ffd700; color: #000; border: none; width: 32px; height: 32px; border-radius: 10px; font-size: 20px; font-weight: 900; cursor: pointer; }
-    .title { font-size: 13px; font-weight: 700; color: #ffd700; text-transform: uppercase; margin: 14px 0 8px; letter-spacing: 1px; }
-    .free { background: linear-gradient(145deg, #14141c, #221b08); border: 1.5px solid #ffd700; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 0 14px rgba(255,215,0,0.35); margin-bottom: 16px; }
-    .free-l { display: flex; align-items: center; gap: 10px; }
-    .free-l span { font-size: 36px; }
-    .free-l h3 { font-size: 15px; color: #ffd700; }
-    .free-l p { font-size: 11px; color: #bbb; }
-    .free-r { display: flex; flex-direction: column; gap: 6px; min-width: 115px; }
-    .btn-g { background: #ffd700; color: #000; border: none; padding: 8px 10px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .btn-g:disabled { background: #2c2c35; color: #777; }
-    .btn-o { background: transparent; color: #ffd700; border: 1px solid #ffd700; padding: 6px 10px; border-radius: 10px; font-weight: 700; font-size: 11px; cursor: pointer; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .card { background: #101015; border: 1px solid rgba(255,215,0,0.4); border-radius: 16px; padding: 16px 10px; text-align: center; box-shadow: 0 0 10px rgba(255,215,0,0.15); }
-    .emoji { font-size: 46px; display: block; margin-bottom: 8px; }
-    .name { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
-    .buy { width: 100%; background: linear-gradient(90deg, #ffd700, #ffaa00); color: #000; border: none; padding: 9px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-    .modal.show { display: flex; }
-    .box { width: 100%; max-width: 360px; background: #121218; border: 1.5px solid #ffd700; border-radius: 20px; padding: 20px; text-align: center; box-shadow: 0 0 25px rgba(255,215,0,0.5); }
-    .box h2 { color: #ffd700; font-size: 19px; margin-bottom: 14px; }
-    .pack { background: #1a1a24; border: 1px solid #ffd700; border-radius: 12px; padding: 12px; color: #ffd700; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .close { width: 100%; margin-top: 14px; background: #252530; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .roulette-slot { background: #181822; border: 2px solid #ffd700; border-radius: 18px; width: 110px; height: 110px; margin: 14px auto; display: flex; align-items: center; justify-content: center; font-size: 62px; box-shadow: inset 0 0 15px rgba(255,215,0,0.3); }
-    .win-pop { transform: scale(1.12); transition: 0.2s; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MixApGift</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
+body{background:#070709;color:#fff;padding:14px;user-select:none}
+.wrap{max-width:440px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#101015;border:1px solid #ffd700;border-radius:16px;box-shadow:0 0 14px rgba(255,215,0,.4);margin-bottom:16px}
+.logo{font-size:22px;font-weight:900;color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.8)}
+.bal-box{display:flex;align-items:center;gap:8px}
+.bal{background:#181820;border:1px solid #ffd700;padding:6px 12px;border-radius:10px;font-weight:800;color:#ffd700}
+.add{background:#ffd700;color:#000;border:none;width:32px;height:32px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
+.title{font-size:13px;font-weight:700;color:#ffd700;text-transform:uppercase;margin:14px 0 8px;letter-spacing:1px}
+.free{background:linear-gradient(145deg,#14141c,#221b08);border:1.5px solid #ffd700;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 0 14px rgba(255,215,0,.35);margin-bottom:16px}
+.free-l{display:flex;align-items:center;gap:10px}
+.free-l span{font-size:36px}
+.free-l h3{font-size:15px;color:#ffd700}
+.free-l p{font-size:11px;color:#bbb}
+.free-r{display:flex;flex-direction:column;gap:6px;min-width:115px}
+.btn-g{background:#ffd700;color:#000;border:none;padding:8px 10px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
+.btn-g:disabled{background:#2c2c35;color:#777}
+.btn-o{background:transparent;color:#ffd700;border:1px solid #ffd700;padding:6px 10px;border-radius:10px;font-weight:700;font-size:11px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#101015;border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:16px 10px;text-align:center;box-shadow:0 0 10px rgba(255,215,0,.15)}
+.emoji{font-size:46px;display:block;margin-bottom:8px}
+.name{font-size:16px;font-weight:800;margin-bottom:12px}
+.buy{width:100%;background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;border:none;padding:9px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal.show{display:flex}
+.box{width:100%;max-width:360px;background:#121218;border:1.5px solid #ffd700;border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 25px rgba(255,215,0,.5)}
+.box h2{color:#ffd700;font-size:19px;margin-bottom:14px}
+.pack{background:#1a1a24;border:1px solid #ffd700;border-radius:12px;padding:12px;color:#ffd700;font-weight:800;font-size:15px;cursor:pointer}
+.close{width:100%;margin-top:14px;background:#252530;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+.slot{background:#181822;border:2px solid #ffd700;border-radius:18px;width:110px;height:110px;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:62px}
+.pop{transform:scale(1.12);transition:.2s}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -48,19 +48,14 @@
       <button class="add" onclick="show('shop')">+</button>
     </div>
   </div>
-
   <div class="title">Бонус за друга</div>
   <div class="free">
-    <div class="free-l">
-      <span>🎁</span>
-      <div><h3>Friend Box</h3><p id="fText">Пригласи 1 друга для прокрута</p></div>
-    </div>
+    <div class="free-l"><span>🎁</span><div><h3>Friend Box</h3><p id="fText">Пригласи 1 друга</p></div></div>
     <div class="free-r">
       <button class="btn-o" onclick="invite()">Пригласить друга</button>
       <button class="btn-g" id="fBtn" onclick="openFree()" disabled>Открыть (0/1)</button>
     </div>
   </div>
-
   <div class="title">Платные кейсы</div>
   <div class="grid">
     <div class="card"><span class="emoji">💖</span><div class="name">Love</div><button class="buy" onclick="openCase('Love')">10 ⭐️</button></div>
@@ -90,107 +85,75 @@
 <div class="modal" id="winModal">
   <div class="box">
     <h2 id="wTitle">Кейс</h2>
-    <div class="roulette-slot" id="wEmoji">🎁</div>
-    <div id="wRes" style="font-size:18px;font-weight:900;color:#ffd700;margin-bottom:14px;">Крутим подарки...</div>
-    <button class="btn-g" id="wOk" style="width:100%;padding:12px;font-size:15px;display:none;" onclick="hide('winModal')">Забрать</button>
+    <div class="slot" id="wEmoji">🎁</div>
+    <div id="wRes" style="font-size:18px;font-weight:900;color:#ffd700;margin-bottom:14px">Крутим подарки...</div>
+    <button class="btn-g" id="wOk" style="width:100%;padding:12px;font-size:15px;display:none" onclick="hide('winModal')">Забрать</button>
   </div>
 </div>
 
 <script>
-  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) tg.expand();
-  var bal = parseInt(localStorage.getItem('mx_bal'));
-  if (isNaN(bal)) bal = 500;
-  var inv = localStorage.getItem('mx_inv') === '1';
-  var used = localStorage.getItem('mx_used') === '1';
-  var spinning = false;
+var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+if(tg)tg.expand();
+var bal=parseInt(localStorage.getItem('mx_bal'));
+if(isNaN(bal))bal=500;
+var inv=localStorage.getItem('mx_inv')==='1';
+var used=localStorage.getItem('mx_used')==='1';
+var spin=false;
 
-  var casesData = {
-    'Love': { price: 10, items: [
-      { e: '🧸', n: 'Мишка', s: 0 }, { e: '🌹', n: 'Роза', s: 0 }, { e: '💍', n: 'Кольцо', s: 0 },
-      { e: '💎', n: 'Алмаз', s: 0 }, { e: '⭐️', n: '10 звёзд', s: 10 }, { e: '⭐️', n: '1 звезда', s: 1 },
-      { e: '⭐️', n: '50 звёзд', s: 50 }, { e: '🚀', n: 'Ракета', s: 0 }, { e: '🍾', n: 'Шампанское', s: 0 }, { e: '🎂', n: 'Тортик', s: 0 }
-    ]},
-    'Rich': { price: 20, items: [
-      { e: '🍾', n: 'Шампанское', s: 0 }, { e: '🏆', n: 'Кубок', s: 0 }, { e: '💎', n: 'Алмаз', s: 0 },
-      { e: '💍', n: 'Кольцо', s: 0 }, { e: '💐', n: 'Цветы', s: 0 }, { e: '⭐️', n: '10 звёзд', s: 10 },
-      { e: '⭐️', n: '20 звёзд', s: 20 }, { e: '🔦', n: 'Факел', s: 0 }, { e: '🚀', n: 'Ракета', s: 0 }
-    ]},
-    'Money': { price: 80, items: [
-      { e: '💍', n: 'Кольцо', s: 0 }, { e: '💎', n: 'Алмаз', s: 0 }, { e: '🏆', n: 'Кубок', s: 0 },
-      { e: '🔦', n: 'Факел', s: 0 }, { e: '⭐️', n: '50 звёзд', s: 50 }, { e: '⭐️', n: '25 звёзд', s: 25 }, { e: '🍦', n: 'Мороженое', s: 0 }
-    ]},
-    'Farm': { price: 100, items: [
-      { e: '🧸', n: 'Мишка', s: 0 }, { e: '🌹', n: 'Роза', s: 0 }, { e: '🎂', n: 'Тортик', s: 0 },
-      { e: '⭐️', n: '50 звёзд', s: 50 }, { e: '⭐️', n: '150 звёзд', s: 150 }, { e: '🏆', n: 'Кубок', s: 0 }
-    ]},
-    'Dragon': { price: 100, items: [
-      { e: '🚀', n: 'Ракета', s: 0 }, { e: '💎', n: 'Алмаз', s: 0 }, { e: '💍', n: 'Кольцо', s: 0 },
-      { e: '⭐️', n: '100 звёзд', s: 100 }, { e: '⭐️', n: '250 звёзд', s: 250 }, { e: '🏆', n: 'Кубок', s: 0 }
-    ]},
-    'New Year': { price: 120, items: [
-      { e: '🍾', n: 'Шампанское', s: 0 }, { e: '🎂', n: 'Тортик', s: 0 }, { e: '💎', n: 'Алмаз', s: 0 },
-      { e: '⭐️', n: '150 звёзд', s: 150 }, { e: '⭐️', n: '400 звёзд', s: 400 }, { e: '🚀', n: 'Ракета', s: 0 }
-    ]},
-    'Friend Box': { price: 0, items: [
-      { e: '🧸', n: 'Мишка', s: 0 }, { e: '🌹', n: 'Роза', s: 0 }, { e: '⭐️', n: '25 звёзд', s: 25 }, { e: '⭐️', n: '50 звёзд', s: 50 }
-    ]}
-  };
+var db={
+  'Love':{p:10,i:[{e:'🧸',n:'Мишка',s:0},{e:'🌹',n:'Роза',s:0},{e:'💍',n:'Кольцо',s:0},{e:'💎',n:'Алмаз',s:0},{e:'⭐️',n:'10 звёзд',s:10},{e:'⭐️',n:'1 звезда',s:1},{e:'⭐️',n:'50 звёзд',s:50},{e:'🚀',n:'Ракета',s:0},{e:'🍾',n:'Шампанское',s:0},{e:'🎂',n:'Тортик',s:0}]},
+  'Rich':{p:20,i:[{e:'🍾',n:'Шампанское',s:0},{e:'🏆',n:'Кубок',s:0},{e:'💎',n:'Алмаз',s:0},{e:'💍',n:'Кольцо',s:0},{e:'💐',n:'Цветы',s:0},{e:'⭐️',n:'10 звёзд',s:10},{e:'⭐️',n:'20 звёзд',s:20},{e:'🔦',n:'Факел',s:0},{e:'🚀',n:'Ракета',s:0}]},
+  'Money':{p:80,i:[{e:'💍',n:'Кольцо',s:0},{e:'💎',n:'Алмаз',s:0},{e:'🏆',n:'Кубок',s:0},{e:'🔦',n:'Факел',s:0},{e:'⭐️',n:'50 звёзд',s:50},{e:'⭐️',n:'25 звёзд',s:25},{e:'🍦',n:'Мороженое',s:0}]},
+  'Farm':{p:100,i:[{e:'🧸',n:'Мишка',s:0},{e:'🌹',n:'Роза',s:0},{e:'🎂',n:'Тортик',s:0},{e:'⭐️',n:'50 звёзд',s:50},{e:'⭐️',n:'150 звёзд',s:150},{e:'🏆',n:'Кубок',s:0}]},
+  'Dragon':{p:100,i:[{e:'🚀',n:'Ракета',s:0},{e:'💎',n:'Алмаз',s:0},{e:'💍',n:'Кольцо',s:0},{e:'⭐️',n:'100 звёзд',s:100},{e:'⭐️',n:'250 звёзд',s:250},{e:'🏆',n:'Кубок',s:0}]},
+  'New Year':{p:120,i:[{e:'🍾',n:'Шампанское',s:0},{e:'🎂',n:'Тортик',s:0},{e:'💎',n:'Алмаз',s:0},{e:'⭐️',n:'150 звёзд',s:150},{e:'⭐️',n:'400 звёзд',s:400},{e:'🚀',n:'Ракета',s:0}]},
+  'Friend Box':{p:0,i:[{e:'🧸',n:'Мишка',s:0},{e:'🌹',n:'Роза',s:0},{e:'⭐️',n:'25 звёзд',s:25},{e:'⭐️',n:'50 звёзд',s:50}]}
+};
 
-  function upd() {
-    document.getElementById('bal').textContent = bal;
-    localStorage.setItem('mx_bal', bal);
-    var b = document.getElementById('fBtn');
-    var t = document.getElementById('fText');
-    if (used) { b.disabled = true; b.textContent = 'Использован ✅'; t.textContent = 'Кейс уже открыт'; }
-    else if (inv) { b.disabled = false; b.textContent = 'Крутить FREE'; t.textContent = 'Друг приглашён! 1 прокрут'; }
-  }
-  function show(id) { document.getElementById(id).classList.add('show'); }
-  function hide(id) { if (!spinning) document.getElementById(id).classList.remove('show'); }
-  function addStars(n) { bal += n; upd(); hide('shop'); }
+function upd(){
+  document.getElementById('bal').textContent=bal;
+  localStorage.setItem('mx_bal',bal);
+  var b=document.getElementById('fBtn'),t=document.getElementById('fText');
+  if(used){b.disabled=true;b.textContent='Использован ✅';t.textContent='Кейс открыт';}
+  else if(inv){b.disabled=false;b.textContent='Крутить FREE';t.textContent='Друг приглашён!';}
+}
+function show(id){document.getElementById(id).classList.add('show');}
+function hide(id){if(!spin)document.getElementById(id).classList.remove('show');}
+function addStars(n){bal+=n;upd();hide('shop');}
 
-  function invite() {
-    var link = 'https://t.me';
-    var url = 'https://t.me' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Заходи в MixApGift!');
-    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
-if (!used) { setTimeout(function() { inv = true; localStorage.setItem('mx_inv', '1'); upd(); }, 1500); }
+function invite(){
+  var u='https://t.me';
+  if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');
+  if(!used){setTimeout(function(){inv=true;localStorage.setItem('mx_inv','1');upd();},1500);}
 }
-function openFree() {
-if (!inv || used || spinning) return;
-used = true; localStorage.setItem('mx_used', '1'); upd();
-openCase('Friend Box');
+
+function openFree(){
+  if(!inv||used||spin)return;
+  used=true;localStorage.setItem('mx_used','1');upd();
+  openCase('Friend Box');
 }
-function openCase(name) {
-if (spinning) return;
-var c = casesData[name];
-if (bal < c.price) { show('shop'); return; }
-bal -= c.price; upd();
-spinning = true;
-var emEl = document.getElementById('wEmoji');
-var resEl = document.getElementById('wRes');
-var okBtn = document.getElementById('wOk');
-document.getElementById('wTitle').textContent = 'Кейс ' + name;
-emEl.className = 'roulette-slot';
-resEl.textContent = 'Крутим подарки...';
-okBtn.style.display = 'none';
-show('winModal');
-var ticks = 0;
-var timer = setInterval(function() {
-var rnd = c.items[Math.floor(Math.random() * c.items.length)];
-emEl.textContent = rnd.e;
-ticks++;
-if (ticks >= 18) {
-clearInterval(timer);
-var win = c.items[Math.floor(Math.random() * c.items.length)];
-if (win.s > 0) { bal += win.s; upd(); }
-emEl.textContent = win.e;
-emEl.className = 'roulette-slot win-pop';
-resEl.textContent = 'Выпало: ' + win.n;
-okBtn.style.display = 'block';
-spinning = false;
-}
-}, 90);
+
+function openCase(name){
+  if(spin)return;
+  var c=db[name];
+  if(bal<c.p){show('shop');return;}
+  bal-=c.p;upd();spin=true;
+  var em=document.getElementById('wEmoji'),res=document.getElementById('wRes'),ok=document.getElementById('wOk');
+  document.getElementById('wTitle').textContent='Кейс '+name;
+  em.className='slot';res.textContent='Крутим подарки...';ok.style.display='none';
+  show('winModal');
+  var k=0,tm=setInterval(function(){
+    em.textContent=c.i[Math.floor(Math.random()*c.i.length)].e;
+    if(++k>=18){
+      clearInterval(tm);
+      var w=c.i[Math.floor(Math.random()*c.i.length)];
+      if(w.s>0){bal+=w.s;upd();}
+      em.textContent=w.e;em.className='slot pop';
+      res.textContent='Выпало: '+w.n;ok.style.display='block';spin=false;
+    }
+  },90);
 }
 upd();
-
-
+</script>
+</body>
+</html>
