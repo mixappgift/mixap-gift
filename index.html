@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>MixApGift</title>
+<script src="https://telegram.org"></script>
+<script src="https://unpkg.com"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
   body{background:radial-gradient(circle at top,#1c1612,#09090b 65%);color:#fff;padding:10px 12px 84px;min-height:100vh;overflow-x:hidden}
@@ -157,7 +159,7 @@
 
   <div class="g2" style="margin-bottom:12px">
     <div class="card flex" style="margin:0;padding:10px;cursor:pointer" onclick="openM(1)"><img src="https://fragment.com" onerror="this.outerHTML='<span style=font-size:26px>🎁</span>'" style="width:36px;height:36px;object-fit:contain"><div><b style="font-size:12px">БАЗОВЫЙ</b><br><small class="gold">55 ⭐</small></div></div>
-    <div class="card flex" style="margin:0;padding:10px;cursor:pointer" onclick="openM(4)"><img src="https://fragment.com" onerror="this.outerHTML='<span style=font-size:26px>🧢</span>'" style="width:36px;height:36px;object-fit:contain"><div><b style="font-size:12px">ПРЕМИУМ</b><br><small class="gold">480 ⭐</small></div></div>
+    <div class="card flex" style="margin:0;padding:10px;cursor:pointer" onclick="openM(6)"><img src="https://fragment.com" onerror="this.outerHTML='<span style=font-size:26px>🧢</span>'" style="width:36px;height:36px;object-fit:contain"><div><b style="font-size:12px">ПРЕМИУМ</b><br><small class="gold">480 ⭐</small></div></div>
   </div>
 
   <div class="cat-bar">
@@ -263,9 +265,9 @@
     <div class="flex">
       <div>
         <b style="font-size:15px;display:block">💎 TON Кошелёк</b>
-        <small id="ton-st" style="color:#9ca3af;font-size:11px">Не подключён · Курс: 1 TON ≈ 350 ⭐</small>
+        <small id="ton-st" style="color:#9ca3af;font-size:11px">Tonkeeper / Telegram Wallet · 1 TON ≈ 350 ⭐</small>
       </div>
-      <button class="btn-ton" id="ton-btn" onclick="toggleTon()">Подключить</button>
+      <div id="ton-connect-btn"></div>
     </div>
   </div>
   <div class="card">
@@ -293,16 +295,6 @@
   <input id="send-user" placeholder="Введите @username получателя" style="margin-bottom:10px;text-align:center">
   <button class="btn-gold" style="width:100%;padding:12px" onclick="confirmSend()">Отправить подарок</button>
   <button style="background:none;border:none;color:#9ca3af;margin-top:10px;font-weight:700;cursor:pointer" onclick="sendMod.classList.remove('on')">Отмена</button>
-</div></div>
-
-<div class="modal" id="tonMod"><div class="mbox" style="border-color:rgba(56,189,248,.5)">
-  <b class="ton-txt" style="font-size:17px">💎 Оплата через TON</b>
-  <div id="ton-pkg" style="margin:12px 0;font-size:14px"></div>
-  <div style="background:#111117;padding:10px;border-radius:12px;margin-bottom:12px;font-size:11px;color:#9ca3af">
-    Кошелёк: <b style="color:#fff" id="ton-modal-addr">UQBx...9fA2</b><br>Сеть: <b class="ton-txt">TON Mainnet</b>
-  </div>
-  <button class="btn-ton" style="width:100%;padding:12px" onclick="confirmTonPay()">Подтвердить транзакцию</button>
-  <button style="background:none;border:none;color:#9ca3af;margin-top:10px;font-weight:700;cursor:pointer" onclick="tonMod.classList.remove('on')">Отмена</button>
 </div></div>
 
 <div class="nav">
@@ -339,42 +331,45 @@ function fireConfetti(){
 const CDN='https://fragment.com';
 const pic=(it,sz=34)=>it.img?`<img class="g-img" src="${CDN}${it.img}/Original.png" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*0.7)}px>${it.e}</span>'">`:`<span style="font-size:${Math.round(sz*0.7)}px">${it.e}</span>`;
 
-let tg=window.Telegram?.WebApp?.initDataUnsafe?.user;
-let uid=localStorage.getItem('mu_id')||(tg?String(tg.id):String(Math.floor(1e6+Math.random()*9e6)));
+let tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+let u=tg?.initDataUnsafe?.user;
+let uid=localStorage.getItem('mu_id')||(u?String(u.id):String(Math.floor(1e6+Math.random()*9e6)));
 localStorage.setItem('mu_id',uid);document.getElementById('uid').textContent=uid;
-let uname=tg?.first_name||('Игрок #'+uid.slice(-4));
+let uname=u?.first_name||('Игрок #'+uid.slice(-4));
 document.getElementById('uname').textContent=uname;
 document.getElementById('ava-l').textContent=uname[0].toUpperCase();
 document.getElementById('p-ava').textContent=uname[0].toUpperCase();
 
 let bal=+(localStorage.getItem('mu_bal')??100),free=+(localStorage.getItem('mu_free')??1),refs=+(localStorage.getItem('mu_refs')??0),xp=+(localStorage.getItem('mu_xp')??0);
 let inv=JSON.parse(localStorage.getItem('mu_inv')||'[]'),txs=JSON.parse(localStorage.getItem('mu_txs')||'[]');
-let tonAddr=localStorage.getItem('mu_ton')||'',tonSel=null;
 let cat='all',cur=null,busy=false,upBusy=false,upDeg=0,upMode='star',selInv=-1,tIdx=0,sendIdx=-1;
 
 const cases=[
-  {id:0,cat:'free',n:'Кейс дня',img:'teddy-bear',e:'🧸',p:0,f:1,it:[{e:'⭐',n:'10 Звёзд',p:10,star:1,ch:45},{e:'🧸',img:'teddy-bear',n:'Мишка',p:15,ch:30},{e:'🌹',img:'rose',n:'Роза',p:25,ch:18},{e:'🚀',img:'rocket',n:'Ракета',p:50,ch:7}]},
-  {id:1,cat:'winter',n:'Базовый',img:'gift',e:'🎁',p:55,it:[{e:'💝',img:'heart',n:'Сердце',p:15,ch:35},{e:'🌹',img:'rose',n:'Роза',p:25,ch:30},{e:'🎂',img:'cake',n:'Торт',p:50,ch:20},{e:'💎',img:'diamond',n:'Алмаз',p:100,ch:15}]},
-  {id:2,cat:'winter',n:'Зимний вайб',img:'snow-globe',e:'❄️',p:120,it:[{e:'🎂',img:'cake',n:'Торт',p:50,ch:40},{e:'🏆',img:'trophy',n:'Кубок',p:100,ch:35},{e:'🍭',img:'lol-pop',n:'Lol Pop',p:150,ch:18},{e:'🔮',img:'snow-globe',n:'Snow Globe',p:300,ch:7}]},
-  {id:3,cat:'prem',n:'Золотой кубок',img:'trophy',e:'🏆',p:250,it:[{e:'🏆',img:'trophy',n:'Кубок',p:100,ch:42},{e:'💍',img:'ring',n:'Кольцо',p:200,ch:33},{e:'🍰',img:'homemade-cake',n:'Cake',p:450,ch:18},{e:'🍄',img:'spy-agaric',n:'Spy Agaric',p:800,ch:7}]},
-  {id:4,cat:'prem',n:'Премиум VIP',img:'durovs-cap',e:'🧢',p:480,it:[{e:'🍑',img:'precious-peach',n:'Peach',p:450,ch:45},{e:'💎',img:'astral-shard',n:'Astral Shard',p:800,ch:32},{e:'🧪',img:'magic-potion',n:'Potion',p:2500,ch:16},{e:'🧢',img:'durovs-cap',n:"Durov's Cap",p:5000,ch:7}]}
+  {id:0,cat:'free',n:'Кейс дня',img:'teddy-bear',e:'🧸',p:0,f:1,it:[{e:'⭐',n:'10 Звёзд',p:10,star:1,ch:42},{e:'🧸',img:'teddy-bear',n:'Мишка',p:15,ch:28},{e:'💝',img:'heart',n:'Сердце',p:15,ch:16},{e:'🌹',img:'rose',n:'Роза',p:25,ch:10},{e:'🚀',img:'rocket',n:'Ракета',p:50,ch:4}]},
+  {id:1,cat:'winter',n:'Базовый',img:'gift',e:'🎁',p:55,it:[{e:'💝',img:'heart',n:'Сердце',p:15,ch:35},{e:'🌹',img:'rose',n:'Роза',p:25,ch:30},{e:'🎂',img:'cake',n:'Торт',p:50,ch:22},{e:'💎',img:'diamond',n:'Алмаз',p:100,ch:13}]},
+  {id:2,cat:'winter',n:'Зимний вайб',img:'snow-globe',e:'❄️',p:120,it:[{e:'🎂',img:'cake',n:'Торт',p:50,ch:38},{e:'🏆',img:'trophy',n:'Кубок',p:100,ch:32},{e:'🍭',img:'lol-pop',n:'Lol Pop',p:150,ch:20},{e:'🔮',img:'snow-globe',n:'Snow Globe',p:350,ch:10}]},
+  {id:3,cat:'winter',n:'Сладости',img:'b-day-candle',e:'🕯️',p:160,it:[{e:'🕯️',img:'b-day-candle',n:'B-Day Candle',p:120,ch:40},{e:'🍭',img:'lol-pop',n:'Lol Pop',p:150,ch:30},{e:'🧁',img:'berry-box',n:'Berry Box',p:280,ch:20},{e:'🍰',img:'homemade-cake',n:'Homemade Cake',p:450,ch:10}]},
+  {id:4,cat:'prem',n:'Золотой кубок',img:'trophy',e:'🏆',p:260,it:[{e:'🏆',img:'trophy',n:'Кубок',p:100,ch:40},{e:'💍',img:'ring',n:'Кольцо',p:200,ch:32},{e:'📅',img:'desk-calendar',n:'Calendar',p:380,ch:18},{e:'🍄',img:'spy-agaric',n:'Spy Agaric',p:800,ch:10}]},
+  {id:5,cat:'prem',n:'Магия ночи',img:'witch-hat',e:'🧙',p:390,it:[{e:'🧙',img:'witch-hat',n:'Witch Hat',p:320,ch:42},{e:'🔮',img:'crystal-ball',n:'Crystal Ball',p:650,ch:30},{e:'💎',img:'astral-shard',n:'Astral Shard',p:950,ch:18},{e:'🧪',img:'magic-potion',n:'Magic Potion',p:2500,ch:10}]},
+  {id:6,cat:'prem',n:'Премиум VIP',img:'durovs-cap',e:'🧢',p:550,it:[{e:'🍑',img:'precious-peach',n:'Precious Peach',p:500,ch:44},{e:'💎',img:'astral-shard',n:'Astral Shard',p:950,ch:30},{e:'🧪',img:'magic-potion',n:'Magic Potion',p:2500,ch:18},{e:'🧢',img:'durovs-cap',n:"Durov's Cap",p:5000,ch:8}]}
 ];
 
 const targets=[
   {e:'🚀',img:'rocket',n:'Ракета',p:100},
   {e:'💍',img:'ring',n:'Кольцо',p:200},
-  {e:'🍰',img:'homemade-cake',n:'Cake',p:450},
-  {e:'💎',img:'astral-shard',n:'Astral Shard',p:800},
-  {e:'🍑',img:'precious-peach',n:'Peach',p:2400},
+  {e:'🔮',img:'snow-globe',n:'Snow Globe',p:350},
+  {e:'🍰',img:'homemade-cake',n:'Homemade Cake',p:450},
+  {e:'🔮',img:'crystal-ball',n:'Crystal Ball',p:650},
+  {e:'💎',img:'astral-shard',n:'Astral Shard',p:950},
+  {e:'🍑',img:'precious-peach',n:'Precious Peach',p:2400},
   {e:'🧢',img:'durovs-cap',n:"Durov's Cap",p:5000}
 ];
-
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
 function pick(it){let s=it.reduce((a,b)=>a+b.ch,0),r=Math.random()*s;for(let x of it){r-=x.ch;if(r<=0)return x;}return it[0];}
 
 function draw(){
   localStorage.setItem('mu_bal',bal);localStorage.setItem('mu_free',free);localStorage.setItem('mu_refs',refs);localStorage.setItem('mu_xp',xp);
-  localStorage.setItem('mu_inv',JSON.stringify(inv));localStorage.setItem('mu_txs',JSON.stringify(txs));localStorage.setItem('mu_ton',tonAddr);
+  localStorage.setItem('mu_inv',JSON.stringify(inv));localStorage.setItem('mu_txs',JSON.stringify(txs));
   ['bal','p-bal'].forEach(id=>document.getElementById(id).textContent=bal);
   document.getElementById('f-cnt').textContent=free;document.getElementById('rcnt').textContent=refs;document.getElementById('inv-cnt').textContent=inv.length;
   let lvl=Math.min(8,Math.floor(xp/500)+1);
@@ -382,11 +377,8 @@ function draw(){
   document.getElementById('xp-bar').style.width=((xp%500)/5)+'%';
   document.getElementById('xp-left').textContent=(500-(xp%500))+' ⭐';
 
-  document.getElementById('ton-st').innerHTML=tonAddr?`Подключён: <b class="ton-txt">${tonAddr}</b>`:'Не подключён · Курс: 1 TON ≈ 350 ⭐';
-  document.getElementById('ton-btn').textContent=tonAddr?'Отключить':'Подключить';
-
   const lb=document.getElementById('live-bar');lb.innerHTML='<div class="live-tag"><div class="live-dot"></div>Live</div>';
-  [{e:'🏆',img:'trophy',p:100},{e:'🎂',img:'cake',p:50},{e:'💎',img:'astral-shard',p:150},{e:'🍰',img:'homemade-cake',p:450},{e:'🎁',img:'gift',p:25},{e:'🧢',img:'durovs-cap',p:800}].forEach(x=>{
+  [{e:'🏆',img:'trophy',p:100},{e:'🎂',img:'cake',p:50},{e:'💎',img:'astral-shard',p:950},{e:'🍰',img:'homemade-cake',p:450},{e:'🔮',img:'snow-globe',p:350},{e:'🧢',img:'durovs-cap',p:5000}].forEach(x=>{
     lb.innerHTML+=`<div class="live-item">${pic(x,28)}<small>${x.p}⭐</small></div>`;
   });
 
@@ -406,7 +398,7 @@ function draw(){
 
   const sg=document.getElementById('shop-grid');sg.innerHTML='';
   [{s:100,t:'0.29'},{s:250,t:'0.72'},{s:500,t:'1.43'},{s:1500,t:'4.28'}].forEach(p=>{
-    sg.innerHTML+=`<div class="game-card" onclick="openTonPay(${p.s},'${p.t}')"><b class="gold" style="font-size:18px">+${p.s} ⭐</b><br><small class="ton-txt">${p.t} TON</small></div>`;
+    sg.innerHTML+=`<div class="game-card" onclick="payWithTon(${p.s},'${p.t}')"><b class="gold" style="font-size:18px">+${p.s} ⭐</b><br><small class="ton-txt">${p.t} TON</small></div>`;
   });
 
   const board=[{n:'CryptoKing',xp:14800},{n:'DurovFan',xp:9450},{n:'GiftHunter',xp:6200},{n:'LuckyStar',xp:3800},{n:'TonWhale',xp:1950},{n:uname+' (Вы)',xp,me:1}].sort((a,b)=>b.xp-a.xp);
@@ -446,29 +438,36 @@ function spin(){
     document.getElementById('mres').textContent=`Выпало: ${win.n} (${win.p} ⭐)`;draw();
   },2700);
 }
+const RECEIVER_TON='UQAgu6bszbPuCS30xRTkhlNi6yCdin9tlGAt4c6wPyDCrCsr';
+let tonUI=null;
+try{
+  tonUI=new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl:location.origin+location.pathname.replace(/[^/]*$/,'')+'tonconnect-manifest.json',
+    buttonRootId:'ton-connect-btn'
+  });
+  tonUI.onStatusChange(w=>{
+    document.getElementById('ton-st').innerHTML=w?'Кошелёк подключён ✅':'Tonkeeper / Telegram Wallet · 1 TON ≈ 350 ⭐';
+    if(w)playCoin();
+  });
+}catch(e){}
 
-function toggleTon(){
+async function payWithTon(stars,tonAmount){
   playClick();
-  if(tonAddr){tonAddr='';toast('TON кошелёк отключён');}
-  else{
-    let h='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';
-    for(let i=0;i<4;i++)r+=h[Math.floor(Math.random()*h.length)];
-    tonAddr='UQ'+r+'...9fA2';playCoin();toast('💎 TON кошелёк подключён!');
+  if(!tonUI||!tonUI.wallet){
+    if(tonUI)tonUI.openModal();
+    return toast('Подключите TON кошелёк выше!');
   }
-  draw();
-}
-function openTonPay(s,t){
-  playClick();
-  if(!tonAddr){toggleTon();return toast('Сначала подключите TON кошелёк!');}
-  tonSel={s,t};
-  document.getElementById('ton-pkg').innerHTML=`Покупка <b class="gold">+${s} ⭐</b> за <b class="ton-txt">${t} TON</b>`;
-  document.getElementById('ton-modal-addr').textContent=tonAddr;
-  tonMod.classList.add('on');
-}
-function confirmTonPay(){
-  if(!tonSel)return;
-  bal+=tonSel.s;tonMod.classList.remove('on');
-  playWin();fireConfetti();draw();toast(`💎 Оплачено ${tonSel.t} TON! +${tonSel.s} ⭐`);
+  const nanoTon=String(Math.round(parseFloat(tonAmount)*1e9));
+  try{
+    await tonUI.sendTransaction({
+      validUntil:Math.floor(Date.now()/1000)+300,
+      messages:[{address:RECEIVER_TON,amount:nanoTon}]
+    });
+    bal+=stars;playWin();fireConfetti();draw();
+    toast(`💎 Оплачено ${tonAmount} TON! +${stars} ⭐`);
+  }catch(err){
+    playBoom();toast('Транзакция отменена');
+  }
 }
 
 function openSend(i){
