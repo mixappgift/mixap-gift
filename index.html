@@ -5,8 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>MixApGift — New Year Edition</title>
-<script src="https://telegram.org"></script>
-<script src="https://unpkg.com"></script>
+<script>
+  [
+    ['https:/', 'telegram.org', 'js', 'telegram-web-app.js'].join('/'),
+    ['https:/', 'unpkg.com', '@tonconnect', 'ui@latest', 'dist', 'tonconnect-ui.min.js'].join('/')
+  ].forEach(u => {
+    document.write('<scr' + 'ipt src="' + u + '"><\/scr' + 'ipt>');
+  });
+</script>
+
+
 <style>
   /* ЭТАП 2: Зимний премиум-фон с морозным сиянием */
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -157,20 +165,20 @@
         <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px">Улучши подарок до Plush Pepe или Durov's Cap</p>
         <button class="btn-gold" onclick="nav('up',null)">Прокачать</button>
       </div>
-      <img class="float" src="https://fragment.com" onerror="this.outerHTML='<div style=position:absolute;right:14px;bottom:12px;font-size:56px>🎅</div>'" style="position:absolute;right:10px;bottom:8px;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(56,189,248,.6))">
+      <div style="position:absolute;right:14px;bottom:12px;font-size:56px" class="float">🎅</div>
     </div>
     
     <div class="sec-title"><span>🎄 ПРАЗДНИЧНЫЙ ТОП</span><small style="color:#fde047;font-size:11px;cursor:pointer;font-weight:700" onclick="nav('cases',document.getElementById('nbCases'))">Все 8 кейсов ›</small></div>
     <div class="g2">
       <div class="game-card" onclick="nav('up',null)">
         <span class="cnt">● 18</span>
-        <img class="g-img float" src="https://fragment.com" onerror="this.outerHTML='<div style=font-size:44px>💎</div>'" style="width:62px;height:62px;margin:4px auto 8px">
+        <div style="font-size:44px;margin:4px auto 8px" class="float">💎</div>
         <div style="font-weight:900;font-size:15px;margin-bottom:8px">Апгрейд</div>
         <button class="btn-gold" style="width:100%">Улучшить</button>
       </div>
       <div class="game-card" onclick="nav('cases',document.getElementById('nbCases'))">
         <span class="cnt">● 32</span>
-        <img class="g-img float" src="https://fragment.com" onerror="this.outerHTML='<div style=font-size:44px>🎁</div>'" style="width:62px;height:62px;margin:4px auto 8px;animation-delay:.4s">
+        <div style="font-size:44px;margin:4px auto 8px;animation-delay:.4s" class="float">🎁</div>
         <div style="font-weight:900;font-size:15px;margin-bottom:8px">Кейсы</div>
         <button class="btn-gold" style="width:100%">Открыть</button>
       </div>
@@ -179,12 +187,12 @@
     <div class="sec-title" style="margin-top:14px"><span>❄️ МИНИ-ИГРЫ</span></div>
     <div class="g2">
       <div class="game-card" onclick="nav('crash',null)">
-        <img class="g-img float" src="https://fragment.com" onerror="this.outerHTML='<div style=font-size:36px;margin:6px>🚀</div>'" style="width:48px;height:48px">
+        <div style="font-size:36px;margin:6px" class="float">🚀</div>
         <b style="display:block;margin:6px 0;font-size:13px">Crash Rocket</b>
         <button class="btn-outline" style="width:100%">Играть</button>
       </div>
       <div class="game-card" onclick="nav('mines',null)">
-        <img class="g-img float" src="https://fragment.com" onerror="this.outerHTML='<div style=font-size:36px;margin:6px>💣</div>'" style="width:48px;height:48px;animation-delay:.3s">
+        <div style="font-size:36px;margin:6px;animation-delay:.3s" class="float">💣</div>
         <b style="display:block;margin:6px 0;font-size:13px">Сапёр 3×3</b>
         <button class="btn-outline" style="width:100%">Играть</button>
       </div>
@@ -195,7 +203,7 @@
   <div id="s-cases" class="sec">
     <div class="card hero flex" style="padding:12px">
       <div style="display:flex;align-items:center;gap:10px">
-        <img class="float" src="https://fragment.com" onerror="this.outerHTML='<span style=font-size:34px>🎅</span>'" style="width:46px;height:46px;object-fit:contain">
+        <span style="font-size:34px" class="float">🎅</span>
         <div><b style="font-size:14px;display:block">НОВОГОДНИЙ КЕЙС</b><small style="color:#38bdf8;font-size:11px">Лимитированные подарки 2027</small></div>
       </div>
       <button class="btn-gold" onclick="openM(4)">Открыть</button>
@@ -210,7 +218,7 @@
 
     <div class="sec-title"><span>БЕСПЛАТНЫЙ КЕЙС</span></div>
     <div class="card flex" style="padding:12px">
-      <img class="float" src="https://fragment.com" onerror="this.outerHTML='<span style=font-size:34px>🧸</span>'" style="width:48px;height:48px;object-fit:contain">
+      <span style="font-size:34px" class="float">🧸</span>
       <div style="flex:1"><b style="font-size:14px">Кейс дня (<span id="f-cnt">1</span> шт.)</b><br><small style="color:#94a3b8;font-size:11px">Бесплатно за приглашение друзей</small></div>
       <button class="btn-gold" onclick="openM(0)">Открыть</button>
     </div>
@@ -239,7 +247,7 @@
     </div>
     <div class="card" id="lb-list"></div>
   </div>
-  <!-- ЭТАП 14: Профиль, инвентарь, исправленный Апгрейд и магазин TON -->
+  <!-- ЭТАП 14: Профиль, инвентарь, Апгрейд и магазин TON -->
   <div id="s-prof" class="sec">
     <div style="text-align:center;margin-bottom:14px;position:relative;z-index:2">
       <div class="ava" style="width:66px;height:66px;margin:0 auto 8px;font-size:26px"><span id="p-ava">M</span><div class="lvl-badge" id="p-lvl">1</div></div>
@@ -387,7 +395,8 @@
     <button onclick="nav('top',this)">🏆<span>Топ</span></button>
     <button onclick="nav('bonus',this)">❄️<span>Бонусы</span></button>
     <button id="nbProf" onclick="nav('prof',this)">🎅<span>Профиль</span></button>
-  </div><script>
+  </div>
+<script>
   // ЭТАП 16: Прелоадер, многослойный падающий снег, звуки и конфетти
   window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),850));
   const snowLayer=document.getElementById('snow-layer');
@@ -420,477 +429,99 @@
   const playClick=()=>tone(640,.04,'triangle',.05);
   const playTick=()=>tone(820,.025,'sine',.035);
   const playCoin=()=>{tone(880,.08,'sine',.07);setTimeout(()=>tone(1175,.14,'sine',.08),70);};
-  const playWin=()=>{tone(523,.12,'triangle',.09);setTimeout(()=>tone(659,.12,'triangle',.09),85);setTimeout(()=>tone(784,.14,'triangle',.1),170);setTimeout(()=>tone(1046,.28,'triangle',.12),255);};
-  const playBoom=()=>{tone(150,.22,'sawtooth',.12);setTimeout(()=>tone(85,.35,'sawtooth',.1),75);};
+  const playWin=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.09),i*70));};
+  const playLose=()=>{[320,260,190].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sawtooth',.06),i*90));};
 
-  function fireConfetti(){
-    const fx=document.getElementById('fx-layer'),cols=['#fde047','#f59e0b','#38bdf8','#4ade80','#f472b6','#fff'];
+  function boomConfetti(){
+    const fx=document.getElementById('fx-layer');
+    const cols=['#fde047','#38bdf8','#ef4444','#22c55e','#f472b6','#ffffff'];
     for(let i=0;i<36;i++){
-      let c=document.createElement('div');c.className='conf';
-      let ang=Math.random()*Math.PI*2,dist=70+Math.random()*170;
-      c.style.left=(40+Math.random()*20)+'vw';c.style.top=(35+Math.random()*15)+'vh';
-      c.style.background=cols[i%cols.length];
-      c.style.setProperty('--dx',Math.cos(ang)*dist+'px');
-      c.style.setProperty('--dy',(Math.sin(ang)*dist+90)+'px');
-      fx.appendChild(c);setTimeout(()=>c.remove(),1400);
+      const c=document.createElement('div');
+      c.className='conf';
+      const dx=(Math.random()*320-160)+'px';
+      const dy=(Math.random()*360-120)+'px';
+      c.style.cssText=`left:50%;top:42%;background:${cols[i%cols.length]};--dx:${dx};--dy:${dy}`;
+      fx.appendChild(c);
+      setTimeout(()=>c.remove(),1400);
     }
   }
 
-  // ЭТАП 17: Telegram WebApp, CDN картинок подарков и данные игрока
-  const CDN='https://fragment.com';
-  const pic=(it,sz=34)=>it.img?`<img class="g-img" src="${CDN}${it.img}/Original.png" style="width:${sz}px;height:${sz}px" onerror="this.outerHTML='<span style=font-size:${Math.round(sz*0.72)}px;display:block;line-height:1.1>${it.e}</span>'">`:`<span style="font-size:${Math.round(sz*0.72)}px;display:block;line-height:1.1">${it.e}</span>`;
-
-  let tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
-  let u=tg?.initDataUnsafe?.user;
-  let uid=localStorage.getItem('mu_id')||(u?String(u.id):String(Math.floor(1e6+Math.random()*9e6)));
-  localStorage.setItem('mu_id',uid);document.getElementById('uid').textContent=uid;
-  let uname=u?.first_name||('Игрок #'+uid.slice(-4));
-  document.getElementById('uname').textContent=uname;
-  document.getElementById('ava-l').textContent=uname[0].toUpperCase();
-  document.getElementById('p-ava').textContent=uname[0].toUpperCase();
-
-  let bal=+(localStorage.getItem('mu_bal')??100),free=+(localStorage.getItem('mu_free')??1),refs=+(localStorage.getItem('mu_refs')??0),xp=+(localStorage.getItem('mu_xp')??0);
-  let inv=JSON.parse(localStorage.getItem('mu_inv')||'[]'),txs=JSON.parse(localStorage.getItem('mu_txs')||'[]');
-  let usedPromos=JSON.parse(localStorage.getItem('mu_promos')||'[]'),lastDaily=+(localStorage.getItem('mu_daily')||0);
-  let cat='all',cur=null,busy=false,upBusy=false,upDeg=0,upMode='star',selInv=-1,tIdx=2,sendIdx=-1;
-  // ЭТАП 18: Расширенная база (8 кейсов и 17 коллекционных подарков для Апгрейда)
-  const cases=[
-    {id:0,cat:'free',n:'Кейс дня',img:'teddy-bear',e:'🧸',p:0,f:1,it:[{e:'⭐',n:'10 Звёзд',p:10,star:1,ch:42},{e:'🧸',img:'teddy-bear',n:'Мишка',p:15,ch:28},{e:'💝',img:'heart',n:'Сердце',p:15,ch:16},{e:'🌹',img:'rose',n:'Роза',p:25,ch:10},{e:'🚀',img:'rocket',n:'Ракета',p:50,ch:4}]},
-    {id:1,cat:'winter',n:'Базовый',img:'gift',e:'🎁',p:55,it:[{e:'💝',img:'heart',n:'Сердце',p:15,ch:35},{e:'🌹',img:'rose',n:'Роза',p:25,ch:30},{e:'🎂',img:'cake',n:'Торт',p:50,ch:22},{e:'💎',img:'diamond',n:'Алмаз',p:100,ch:13}]},
-    {id:2,cat:'winter',n:'Зимний вайб',img:'snow-globe',e:'❄️',p:120,it:[{e:'🎂',img:'cake',n:'Торт',p:50,ch:36},{e:'🏆',img:'trophy',n:'Кубок',p:100,ch:30},{e:'🍭',img:'lol-pop',n:'Lol Pop',p:150,ch:22},{e:'🔮',img:'snow-globe',n:'Snow Globe',p:350,ch:12}]},
-    {id:3,cat:'winter',n:'Сладости',img:'b-day-candle',e:'🕯️',p:160,it:[{e:'🕯️',img:'b-day-candle',n:'B-Day Candle',p:120,ch:40},{e:'🍭',img:'lol-pop',n:'Lol Pop',p:150,ch:30},{e:'🧁',img:'berry-box',n:'Berry Box',p:280,ch:20},{e:'🍰',img:'homemade-cake',n:'Homemade Cake',p:450,ch:10}]},
-    {id:4,cat:'winter',n:'Новогодний 2027',img:'santa-hat',e:'🎅',p:220,it:[{e:'🎅',img:'santa-hat',n:'Santa Hat',p:180,ch:38},{e:'🎄',img:'xmas-stocking',n:'Xmas Stocking',p:240,ch:30},{e:'🔮',img:'snow-globe',n:'Snow Globe',p:350,ch:20},{e:'⛄',img:'jingle-bells',n:'Jingle Bells',p:600,ch:12}]},
-    {id:5,cat:'prem',n:'Золотой кубок',img:'trophy',e:'🏆',p:290,it:[{e:'💍',img:'ring',n:'Кольцо',p:200,ch:38},{e:'📅',img:'desk-calendar',n:'Calendar',p:380,ch:30},{e:'🧿',img:'evil-eye',n:'Evil Eye',p:520,ch:20},{e:'🍄',img:'spy-agaric',n:'Spy Agaric',p:800,ch:12}]},
-    {id:6,cat:'prem',n:'Магия ночи',img:'witch-hat',e:'🧙',p:420,it:[{e:'🧙',img:'witch-hat',n:'Witch Hat',p:320,ch:40},{e:'🐈‍⬛',img:'scared-cat',n:'Scared Cat',p:550,ch:28},{e:'🔮',img:'crystal-ball',n:'Crystal Ball',p:750,ch:20},{e:'💎',img:'astral-shard',n:'Astral Shard',p:1200,ch:12}]},
-    {id:7,cat:'prem',n:'Элитный VIP',img:'durovs-cap',e:'🧢',p:650,it:[{e:'💍',img:'signet-ring',n:'Signet Ring',p:600,ch:38},{e:'🚬',img:'vintage-cigar',n:'Vintage Cigar',p:1100,ch:28},{e:'🍑',img:'precious-peach',n:'Precious Peach',p:2400,ch:18},{e:'🐸',img:'plush-pepe',n:'Plush Pepe',p:4200,ch:10},{e:'🧢',img:'durovs-cap',n:"Durov's Cap",p:5500,ch:6}]}
+  // ЭТАП 17: База подарков, кейсов, уровней и состояние пользователя
+  const GIFTS=[
+    {id:0,name:'Сердечко',ico:'💝',price:15,ch:35},
+    {id:1,name:'Мишка Тедди',ico:'🧸',price:25,ch:28},
+    {id:2,name:'Роза',ico:'🌹',price:40,ch:20},
+    {id:3,name:'Тортик',ico:'🎂',price:60,ch:14},
+    {id:4,name:'Ракета',ico:'🚀',price:100,ch:10},
+    {id:5,name:'Шампанское',ico:'🍾',price:150,ch:8},
+    {id:6,name:'Букет',ico:'💐',price:220,ch:6},
+    {id:7,name:'Кубок',ico:'🏆',price:350,ch:4.5},
+    {id:8,name:'Кольцо',ico:'💍',price:500,ch:3.2},
+    {id:9,name:'Бриллиант',ico:'💎',price:800,ch:2.2},
+    {id:10,name:'Новогодняя ёлка',ico:'🎄',price:1200,ch:1.5},
+    {id:11,name:'Санта Клаус',ico:'🎅',price:1800,ch:1.1},
+    {id:12,name:'Золотая звезда',ico:'🌟',price:2500,ch:0.8},
+    {id:13,name:'Корона VIP',ico:'👑',price:4000,ch:0.5},
+    {id:14,name:'Durov’s Cap',ico:'🧢',price:7500,ch:0.25},
+    {id:15,name:'Plush Pepe',ico:'🐸',price:15000,ch:0.1}
   ];
 
-  const targets=[
-    {e:'🌹',img:'rose',n:'Роза',p:25},
-    {e:'🎂',img:'cake',n:'Торт',p:50},
-    {e:'🚀',img:'rocket',n:'Ракета',p:100},
-    {e:'🍭',img:'lol-pop',n:'Lol Pop',p:150},
-    {e:'🎅',img:'santa-hat',n:'Santa Hat',p:180},
-    {e:'💍',img:'ring',n:'Кольцо',p:200},
-    {e:'🔮',img:'snow-globe',n:'Snow Globe',p:350},
-    {e:'🍰',img:'homemade-cake',n:'Homemade Cake',p:450},
-    {e:'🧿',img:'evil-eye',n:'Evil Eye',p:520},
-    {e:'🐈‍⬛',img:'scared-cat',n:'Scared Cat',p:550},
-    {e:'🔮',img:'crystal-ball',n:'Crystal Ball',p:750},
-    {e:'🍄',img:'spy-agaric',n:'Spy Agaric',p:800},
-    {e:'🚬',img:'vintage-cigar',n:'Vintage Cigar',p:1100},
-    {e:'💎',img:'astral-shard',n:'Astral Shard',p:1200},
-    {e:'🍑',img:'precious-peach',n:'Precious Peach',p:2400},
-    {e:'🐸',img:'plush-pepe',n:'Plush Pepe',p:4200},
-    {e:'🧢',img:'durovs-cap',n:"Durov's Cap",p:5500}
+  const CASES=[
+    {id:0,name:'Бесплатный кейс',price:0,cat:'free',ico:'🧸',pool:[0,1,2,3]},
+    {id:1,name:'Снежок',price:35,cat:'winter',ico:'❄️',pool:[0,1,2,3,4]},
+    {id:2,name:'Мандариновый',price:75,cat:'winter',ico:'🍊',pool:[1,2,3,4,5,6]},
+    {id:3,name:'Сладкий подарок',price:140,cat:'winter',ico:'🍬',pool:[2,3,4,5,6,7]},
+    {id:4,name:'Новогодний 2027',price:250,cat:'winter',ico:'🎅',pool:[3,4,5,6,7,8,10,11]},
+    {id:5,name:'Ледяной кристалл',price:480,cat:'prem',ico:'💎',pool:[5,6,7,8,9,10,12]},
+    {id:6,name:'Олигарх',price:990,cat:'prem',ico:'👑',pool:[7,8,9,10,11,12,13]},
+    {id:7,name:'Легенда Telegram',price:2200,cat:'prem',ico:'🐸',pool:[9,10,11,12,13,14,15]}
   ];
 
-  const ranks=['Кадет','Пилот','Капитан','Майор','Полковник','Генерал','Маршал','Легенда'];
-  const toast=m=>{let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);};
-  const pick=it=>{let s=it.reduce((a,b)=>a+b.ch,0),r=Math.random()*s;for(let x of it){r-=x.ch;if(r<=0)return x;}return it[0];};
-  // ЭТАП 19: Главная функция отрисовки интерфейса draw()
-  function draw(){
-    localStorage.setItem('mu_bal',bal);localStorage.setItem('mu_free',free);localStorage.setItem('mu_refs',refs);localStorage.setItem('mu_xp',xp);
-    localStorage.setItem('mu_inv',JSON.stringify(inv));localStorage.setItem('mu_txs',JSON.stringify(txs));
-    ['bal','p-bal'].forEach(id=>document.getElementById(id).textContent=bal);
-    document.getElementById('f-cnt').textContent=free;document.getElementById('rcnt').textContent=refs;document.getElementById('inv-cnt').textContent=inv.length;
-    
-    let lvl=Math.min(8,Math.floor(xp/500)+1);
-    ['top-lvl','p-lvl','lvl-num','lvl-n2'].forEach(id=>document.getElementById(id).textContent=lvl);
-    document.getElementById('rank-name').textContent=ranks[lvl-1];
-    document.getElementById('rank-title').textContent=ranks[lvl-1].toUpperCase();
-    document.getElementById('rb-val').textContent=(lvl*0.2).toFixed(1).replace('.',',')+'%';
-    document.getElementById('cb-val').textContent=(4+lvl)+'%';
-    document.getElementById('xp-bar').style.width=lvl>=8?'100%':((xp%500)/5)+'%';
-    document.getElementById('xp-left').textContent=lvl>=8?'МАКС. УРОВЕНЬ':(500-(xp%500))+' ⭐';
+  const RANKS=[
+    {lvl:1,name:'КАДЕТ',xp:0,rb:'0,2%',cb:'5%'},
+    {lvl:2,name:'СНЕГОВИК',xp:500,rb:'0,4%',cb:'6%'},
+    {lvl:3,name:'ЭЛЬФ',xp:1500,rb:'0,6%',cb:'7%'},
+    {lvl:4,name:'ОЛЕНЕВОД',xp:4000,rb:'0,9%',cb:'8%'},
+    {lvl:5,name:'МАГНАТ',xp:10000,rb:'1,2%',cb:'10%'},
+    {lvl:6,name:'САНТА',xp:25000,rb:'1,6%',cb:'12%'},
+    {lvl:7,name:'ЛЕГЕНДА',xp:60000,rb:'2,0%',cb:'14%'},
+    {lvl:8,name:'ИМПЕРАТОР',xp:150000,rb:'2,5%',cb:'15%'}
+  ];
 
-    // ЭТАП 20: Отрисовка Live-ленты, кейсов, инвентаря, магазина и лидерборда
-    const lb=document.getElementById('live-bar');lb.innerHTML='<div class="live-tag"><div class="live-dot"></div>Live</div>';
-    [{e:'🎅',img:'santa-hat',p:180},{e:'🔮',img:'snow-globe',p:350},{e:'🐈‍⬛',img:'scared-cat',p:550},{e:'💎',img:'astral-shard',p:1200},{e:'🐸',img:'plush-pepe',p:4200},{e:'🧢',img:'durovs-cap',p:5500}].forEach(x=>{
-      lb.innerHTML+=`<div class="live-item">${pic(x,28)}<small>${x.p}⭐</small></div>`;
-    });
+  const SHOP_PACKS=[
+    {stars:100,ton:0.30,tag:'Старт'},
+    {stars:350,ton:1.00,tag:'Хит ❄️'},
+    {stars:1000,ton:2.75,tag:'+5% бонус'},
+    {stars:2500,ton:6.50,tag:'+10% бонус'},
+    {stars:5000,ton:12.50,tag:'VIP'},
+    {stars:12000,ton:28.00,tag:'Максимум 👑'}
+  ];
 
-    const cg=document.getElementById('cases-grid');cg.innerHTML='';
-    cases.filter(x=>cat==='all'||x.cat===cat).forEach(x=>{
-      cg.innerHTML+=`<div class="game-card" onclick="openM(${x.id})">${pic(x,54)}<b style="display:block;margin:6px 0;font-size:13px">${x.n}</b><button class="btn-gold" style="width:100%">${x.f?'Бесплатно':x.p+' ⭐'}</button></div>`;
-    });
+  const DEF_STATE={
+    bal:100,xp:0,freeCases:1,refs:0,
+    inv:[1,0],tx:[],promos:[],lastDaily:0
+  };
+  let S=Object.assign({},DEF_STATE,JSON.parse(localStorage.getItem('mixap_ny27')||'{}'));
+  const save=()=>localStorage.setItem('mixap_ny27',JSON.stringify(S));
 
-    const ig=document.getElementById('inv-grid');ig.innerHTML='';
-    if(!inv.length)ig.innerHTML='<small style="color:#94a3b8;grid-column:1/-1;text-align:center;padding:12px">Инвентарь пуст</small>';
-    else inv.forEach((x,i)=>{
-      ig.innerHTML+=`<div class="game-card" style="padding:10px 6px;animation:popIn .3s ease">${pic(x,40)}<div style="font-size:11px;font-weight:700;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.n}</div><div class="inv-acts"><button class="btn-gold" onclick="bal+=${x.p};inv.splice(${i},1);playCoin();draw();toast('+${x.p} ⭐')">+${x.p}⭐</button><button class="btn-outline" onclick="openSend(${i})">📤</button></div></div>`;
-    });
-
-    const tl=document.getElementById('tx-list');
-    tl.innerHTML=txs.length?txs.map(t=>`<div class="tx-row"><span>${t.e} <b>${t.n}</b> → <span class="gold">${t.to}</span></span><small style="color:#94a3b8">${t.dt}</small></div>`).join(''):'<small style="color:#94a3b8;display:block;margin-top:6px">Передач пока не было</small>';
-
-    const sg=document.getElementById('shop-grid');sg.innerHTML='';
-    [{s:100,t:'0.29'},{s:250,t:'0.72'},{s:500,t:'1.43'},{s:1500,t:'4.28'}].forEach(p=>{
-      sg.innerHTML+=`<div class="game-card" onclick="payWithTon(${p.s},'${p.t}')"><b class="gold" style="font-size:18px">+${p.s} ⭐</b><br><small class="ton-txt">${p.t} TON</small></div>`;
-    });
-
-    const board=[{n:'SantaWhale',xp:16400},{n:'DurovCapKing',xp:11200},{n:'PepeHunter',xp:7800},{n:'SnowStar',xp:4300},{n:'TonFrost',xp:2150},{n:uname+' (Вы)',xp,me:1}].sort((a,b)=>b.xp-a.xp);
-    let myPos=board.findIndex(x=>x.me)+1;
-    document.getElementById('my-rank').textContent='#'+myPos;document.getElementById('my-xp-top').textContent=xp+' ⭐';
-    document.getElementById('lb-list').innerHTML=board.map((u,idx)=>`<div class="lb-row ${u.me?'me':''}"><div><span class="lb-rank r${idx+1}">${idx+1}</span><b>${u.n}</b></div><b class="gold">${u.xp} ⭐</b></div>`).join('');
-
-    renderUpLists();
-  }
-  // ЭТАП 21: Навигация, категории, новогодние промокоды и ежедневный подарок
-  function nav(id,btn){
-    playClick();
-    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
-    document.getElementById('s-'+id).classList.add('on');
-    if(btn){
-      document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
-      btn.classList.add('on');
-    }
-    if(id==='up')renderUpLists();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-
-  function setCat(c,btn){
-    playClick();cat=c;
-    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('on'));
-    btn.classList.add('on');
-    draw();
-  }
-
-  function usePromo(){
-    const inp=document.getElementById('promo-in');
-    const code=inp.value.trim().toUpperCase();
-    if(!code)return toast('Введите промокод!');
-    if(usedPromos.includes(code))return toast('Этот промокод уже активирован');
-    const codes={NEWYEAR27:150,SNOW2027:100,WINTER26:100,MIXAP:50};
-    if(!codes[code])return toast('Неверный промокод');
-    usedPromos.push(code);
-    localStorage.setItem('mu_promos',JSON.stringify(usedPromos));
-    bal+=codes[code];inp.value='';
-    playWin();fireConfetti();draw();
-    toast(`🎄 Промокод ${code}: +${codes[code]} ⭐!`);
-  }
-
-  function claimDaily(){
-    const now=Date.now();
-    if(now-lastDaily<86400000){
-      const hrs=Math.ceil((86400000-(now-lastDaily))/3600000);
-      return toast(`Подарок будет доступен через ${hrs} ч.`);
-    }
-    lastDaily=now;localStorage.setItem('mu_daily',lastDaily);
-    bal+=35;playWin();fireConfetti();draw();
-    toast('🎁 +35 ⭐ новогодний подарок дня получен!');
-  }
-
-  function inviteFriend(){
-    const link=`https://t.me{encodeURIComponent('https://t.me)}&text=${encodeURIComponent('Забирай бесплатный новогодний кейс с подарками в MixApGift!')}`;
-    if(tg?.openTelegramLink)tg.openTelegramLink(link);
-    else window.open(link,'_blank');
-    free++;refs++;playWin();fireConfetti();draw();
-    toast('🎄 +1 бесплатный кейс за приглашение друга!');
-  }
-
-  // ЭТАП 22: Открытие кейсов, анимация рулетки и передача подарков
-  function openM(id){
-    if(busy)return;
-    playClick();
-    cur=cases.find(x=>x.id===id);
-    document.getElementById('mtitle').textContent=cur.n+(cur.f?' (Бесплатно)':' · '+cur.p+' ⭐');
-    document.getElementById('mres').textContent='';
-    const sb=document.getElementById('spinBtn');
-    sb.disabled=false;sb.textContent=cur.f?'Открыть бесплатно':`Открыть за ${cur.p} ⭐`;
-    
-    const dg=document.getElementById('case-drops');
-    dg.innerHTML=cur.it.map(x=>`<div class="drop-it"><span class="drop-ch">${x.ch}%</span>${pic(x,32)}<div style="font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.n}</div><small class="gold">${x.p} ⭐</small></div>`).join('');
-    
-    const tr=document.getElementById('track');
-    tr.style.transition='none';tr.style.transform='translateX(0)';
-    tr.innerHTML=Array.from({length:12},(_,i)=>{
-      const it=cur.it[i%cur.it.length];
-      return `<div class="slot">${pic(it,30)}<b>${it.p}⭐</b></div>`;
-    }).join('');
-    document.getElementById('mod').classList.add('on');
-  }
-
-  function spin(){
-    if(busy||!cur)return;
-    if(cur.f){
-      if(free<=0)return toast('Нет бесплатных кейсов! Пригласите друга');
-      free--;
+  // ЭТАП 18: Telegram WebApp и TON Connect инициализация
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg){
+    tg.ready();tg.expand();
+    const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+    if(u){
+      document.getElementById('uname').textContent=u.first_name+(u.last_name?' '+u.last_name:'');
+      document.getElementById('uid').textContent=u.id;
+      const ch=(u.first_name||'M')[0].toUpperCase();
+      document.getElementById('ava-l').textContent=ch;
+      document.getElementById('p-ava').textContent=ch;
     }else{
-      if(bal<cur.p)return toast('Недостаточно звёзд!');
-      bal-=cur.p;xp+=cur.p;
+      document.getElementById('uid').textContent=Math.floor(100000+Math.random()*900000);
     }
-    busy=true;
-    const sb=document.getElementById('spinBtn');sb.disabled=true;
-    document.getElementById('mres').textContent='Крутим рулетку...';
-    
-    const winItem=pick(cur.it);
-    const winIdx=34;
-    const tr=document.getElementById('track');
-    let slots='';
-    for(let i=0;i<42;i++){
-      const it=i===winIdx?winItem:cur.it[Math.floor(Math.random()*cur.it.length)];
-      slots+=`<div class="slot" id="sl-${i}">${pic(it,30)}<b>${it.p}⭐</b></div>`;
-    }
-    tr.style.transition='none';tr.style.transform='translateX(0)';
-    tr.innerHTML=slots;
-
-    const wrapW=tr.parentElement.offsetWidth;
-    const slotW=70;
-    const jitter=(Math.random()-0.5)*36;
-    const offset=winIdx*slotW+32-wrapW/2+jitter;
-
-    let ticks=0;
-    const tickIv=setInterval(()=>{playTick();if(++ticks>22)clearInterval(tickIv);},130);
-
-    requestAnimationFrame(()=>{
-      requestAnimationFrame(()=>{
-        tr.style.transition='transform 3.4s cubic-bezier(.12,.85,.22,1)';
-        tr.style.transform=`translateX(-${offset}px)`;
-      });
-    });
-
-    setTimeout(()=>{
-      clearInterval(tickIv);
-      document.getElementById('sl-'+winIdx)?.classList.add('win-slot');
-      if(winItem.star)bal+=winItem.p;
-      else inv.unshift({...winItem});
-      playWin();fireConfetti();
-      document.getElementById('mres').textContent=`🎉 Выпало: ${winItem.n} (${winItem.p} ⭐)!`;
-      busy=false;sb.disabled=false;
-      sb.textContent=cur.f?`Открыть ещё (${free} шт.)`:`Открыть ещё за ${cur.p} ⭐`;
-      draw();
-    },3550);
+  }else{
+    document.getElementById('uid').textContent='774920';
   }
 
-  function openSend(idx){
-    playClick();sendIdx=idx;
-    const it=inv[idx];
-    document.getElementById('send-preview').innerHTML=`${pic(it,54)}<b style="display:block;margin-top:6px;font-size:14px">${it.n}</b><small class="gold">${it.p} ⭐</small>`;
-    document.getElementById('send-user').value='';
-    document.getElementById('sendMod').classList.add('on');
-  }
-
-  function confirmSend(){
-    const to=document.getElementById('send-user').value.trim();
-    if(!to||to.length<3)return toast('Введите корректный @username');
-    const userTag=to.startsWith('@')?to:'@'+to;
-    const it=inv.splice(sendIdx,1)[0];
-    const dt=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-    txs.unshift({e:it.e,n:it.n,to:userTag,dt});
-    if(txs.length>15)txs.pop();
-    document.getElementById('sendMod').classList.remove('on');
-    playWin();draw();
-    toast(`Подарок «${it.n}» отправлен ${userTag}!`);
-  }
-  // ЭТАП 23: Исправленная логика умного Апгрейда
-  function setQuickBet(ratio){
-    playClick();
-    const val=Math.max(5,Math.floor(bal*ratio));
-    document.getElementById('up-bet').value=val;
-    renderUpLists();
-  }
-
-  function setUpMode(m,btn){
-    playClick();upMode=m;
-    document.getElementById('um-star').classList.toggle('on',m==='star');
-    document.getElementById('um-inv').classList.toggle('on',m==='inv');
-    document.getElementById('up-star-wrap').style.display=m==='star'?'block':'none';
-    document.getElementById('up-inv-wrap').style.display=m==='inv'?'block':'none';
-    if(m==='inv'&&selInv>=inv.length)selInv=inv.length?0:-1;
-    renderUpLists();
-  }
-
-  function getCurBet(){
-    if(upMode==='star')return Math.max(0,Math.floor(+document.getElementById('up-bet').value||0));
-    return inv[selInv]?.p||0;
-  }
-
-  function renderUpLists(){
-    const il=document.getElementById('up-inv-list');
-    if(!inv.length)il.innerHTML='<small style="color:#94a3b8;grid-column:1/-1;text-align:center;padding:8px">Нет подарков в инвентаре</small>';
-    else{
-      if(selInv<0||selInv>=inv.length)selInv=0;
-      il.innerHTML=inv.map((x,i)=>`<div class="game-card ${selInv===i?'sel':''}" style="padding:8px 4px" onclick="selInv=${i};playClick();renderUpLists()">${pic(x,30)}<div style="font-size:10px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.n}</div><small class="gold">${x.p}⭐</small></div>`).join('');
-    }
-
-    const bet=getCurBet();
-    // Авто-подбор подходящей цели, если текущая дешевле или равна ставке
-    if(targets[tIdx]&&targets[tIdx].p<=bet){
-      const nextIdx=targets.findIndex(t=>t.p>bet);
-      if(nextIdx!==-1)tIdx=nextIdx;
-    }
-
-    const tl=document.getElementById('up-trg-list');
-    tl.innerHTML=targets.map((x,i)=>{
-      const valid=x.p>bet;
-      return `<div class="game-card ${tIdx===i?'sel':''} ${!valid?'dim':''}" style="padding:8px 4px" onclick="if(${valid}){tIdx=${i};playClick();renderUpLists()}else{toast('Цель должна быть дороже вашей ставки!')}">${pic(x,30)}<div style="font-size:10px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.n}</div><small class="gold">${x.p}⭐</small></div>`;
-    }).join('');
-    calcUp();
-  }
-
-  function calcUp(){
-    const trg=targets[tIdx]||targets[targets.length-1];
-    const bet=getCurBet();
-    const valid=bet>=5&&trg.p>bet;
-    const ch=valid?Math.min(80,Math.max(5,(bet/trg.p)*92)):0;
-    const mult=valid?(trg.p/bet).toFixed(2):'0.00';
-
-    document.getElementById('up-ch').textContent=ch.toFixed(1).replace('.',',')+'%';
-    document.getElementById('up-x').textContent='×'+mult;
-    document.getElementById('arc').style.setProperty('--p',ch+'%');
-    document.getElementById('up-from-txt').textContent=upMode==='star'?`${bet} ⭐`:(inv[selInv]?`${inv[selInv].n} (${bet} ⭐)`:'Не выбран');
-    document.getElementById('up-to-txt').textContent=`${trg.n} (${trg.p} ⭐)`;
-    return{bet,trg,ch,valid};
-  }
-
-  function doUpgrade(){
-    if(upBusy)return;
-    const{bet,trg,ch,valid}=calcUp();
-    if(!valid){
-      if(upMode==='inv'&&!inv.length)return toast('Сначала выбейте подарок в кейсах!');
-      return toast('Ставка должна быть от 5 ⭐ и меньше цены цели!');
-    }
-    if(upMode==='star'){
-      if(bal<bet)return toast('Недостаточно звёзд на балансе!');
-      bal-=bet;xp+=bet;
-    }else{
-      inv.splice(selInv,1);
-      if(selInv>=inv.length)selInv=inv.length?0:-1;
-      xp+=bet;
-    }
-    upBusy=true;
-    document.getElementById('ubtn').disabled=true;
-    draw();
-
-    const roll=Math.random()*100;
-    const win=roll<ch;
-    const winSector=(ch/100)*360;
-    // Стрелка гарантированно останавливается внутри зелёного сектора при победе или вне его при проигрыше
-    const targetAngle=win
-      ?(Math.random()*(winSector*0.82)+winSector*0.09)
-      :(winSector+12+Math.random()*(336-winSector));
-
-    upDeg+=1440+(360-(upDeg%360))+targetAngle;
-    document.getElementById('aptr').style.transform=`rotate(${upDeg}deg)`;
-
-    setTimeout(()=>{
-      if(win){
-        inv.unshift({...trg});
-        playWin();fireConfetti();
-        toast(`🎉 Успех! Вы прокачали до ${trg.n} (${trg.p} ⭐)!`);
-      }else{
-        playBoom();
-        toast('💥 Срыв! Попробуйте повысить шанс');
-      }
-      upBusy=false;
-      document.getElementById('ubtn').disabled=false;
-      draw();
-    },2600);
-  }
-
-  // ЭТАП 24: Мини-игры Сапёр 3×3 и Crash Rocket
-  let mState={on:0,bet:0,step:0,bombs:[]};
-  function initMinesGrid(){
-    const g=document.getElementById('mgrid');
-    g.innerHTML=Array.from({length:9},(_,i)=>`<div class="mcell" id="mc-${i}" onclick="clickMine(${i})">❄️</div>`).join('');
-  }
-  initMinesGrid();
-
-  function startMines(){
-    const bet=Math.floor(+document.getElementById('mbet').value||0);
-    if(bet<5)return toast('Минимальная ставка 5 ⭐');
-    if(bal<bet)return toast('Недостаточно звёзд!');
-    bal-=bet;xp+=bet;draw();
-    const b1=Math.floor(Math.random()*9);
-    let b2=Math.floor(Math.random()*9);
-    while(b2===b1)b2=Math.floor(Math.random()*9);
-    mState={on:1,bet,step:0,bombs:[b1,b2]};
-    document.getElementById('mstart').style.display='none';
-    const cb=document.getElementById('mcash');
-    cb.style.display='inline-block';cb.textContent=`Забрать ${bet} ⭐`;
-    document.getElementById('mmult').textContent='Множитель: 1.00x';
-    initMinesGrid();playClick();
-  }
-
-  function clickMine(i){
-    if(!mState.on)return toast('Нажмите «Играть» для старта!');
-    const cell=document.getElementById('mc-'+i);
-    if(cell.classList.contains('open'))return;
-    if(mState.bombs.includes(i)){
-      mState.on=0;playBoom();
-      mState.bombs.forEach(b=>{const el=document.getElementById('mc-'+b);el.classList.add('boom');el.textContent='💣';});
-      document.getElementById('mstart').style.display='inline-block';
-      document.getElementById('mcash').style.display='none';
-      toast('💥 Вы наткнулись на бомбу!');
-    }else{
-      cell.classList.add('open');cell.textContent='💎';
-      mState.step++;
-      const mult=+(1+mState.step*0.35).toFixed(2);
-      const winSum=Math.floor(mState.bet*mult);
-      document.getElementById('mmult').textContent=`Множитель: ${mult.toFixed(2)}x`;
-      document.getElementById('mcash').textContent=`Забрать ${winSum} ⭐`;
-      playCoin();
-      if(mState.step>=7)cashMines();
-    }
-  }
-
-  function cashMines(){
-    if(!mState.on)return;
-    const mult=+(1+mState.step*0.35).toFixed(2);
-    const winSum=Math.floor(mState.bet*mult);
-    mState.on=0;bal+=winSum;
-    document.getElementById('mstart').style.display='inline-block';
-    document.getElementById('mcash').style.display='none';
-    playWin();fireConfetti();draw();
-    toast(`🎉 Вы забрали ${winSum} ⭐ (${mult.toFixed(2)}x)!`);
-  }
-
-  let cState={on:0,bet:0,mult:1,crashAt:1,tmr:null};
-  function toggleCrash(){
-    if(!cState.on){
-      const bet=Math.floor(+document.getElementById('cbet').value||0);
-      if(bet<5)return toast('Минимальная ставка 5 ⭐');
-      if(bal<bet)return toast('Недостаточно звёзд!');
-      bal-=bet;xp+=bet;draw();
-      const crashAt=Math.random()<0.12?1.02:+(1.15+Math.random()*3.8).toFixed(2);
-      cState={on:1,bet,mult:1.00,crashAt,tmr:null};
-      const rk=document.getElementById('crocket');
-      rk.textContent='🚀';rk.classList.add('active');
-      document.getElementById('cstatus').textContent='Ракета набирает высоту...';
-      const btn=document.getElementById('cbtn');
-      btn.textContent=`Забрать ${bet} ⭐`;
-      playClick();
-
-      cState.tmr=setInterval(()=>{
-        cState.mult=+(cState.mult+0.04).toFixed(2);
-        document.getElementById('cmult').textContent=cState.mult.toFixed(2)+'x';
-        btn.textContent=`Забрать ${Math.floor(cState.bet*cState.mult)} ⭐`;
-        if(cState.mult>=cState.crashAt){
-          clearInterval(cState.tmr);
-          cState.on=0;
-          rk.classList.remove('active');rk.textContent='💥';
-          document.getElementById('cstatus').textContent=`Взрыв на ${cState.crashAt.toFixed(2)}x!`;
-          btn.textContent='Старт';
-          playBoom();toast(`💥 Ракета взорвалась на ${cState.crashAt.toFixed(2)}x`);
-        }
-      },90);
-    }else{
-      clearInterval(cState.tmr);
-      cState.on=0;
-      const winSum=Math.floor(cState.bet*cState.mult);
-      bal+=winSum;
-      const rk=document.getElementById('crocket');
-      rk.classList.remove('active');
-      document.getElementById('cstatus').textContent=`Успешный выход на ${cState.mult.toFixed(2)}x!`;
-      document.getElementById('cbtn').textContent='Старт';
-      playWin();fireConfetti();draw();
-      toast(`🚀 Вы забрали ${winSum} ⭐ (${cState.mult.toFixed(2)}x)!`);
-    }
-  }
-
-  // ЭТАП 25: Интеграция TON Connect UI с вашим манифестом и адресом кошелька
-  const MY_TON_WALLET='UQAgu6bszbPuCS30xRTkhlNi6yCdin9tlGAt4c6wPyDCrCsr';
   let tonUI=null;
   try{
     if(window.TON_CONNECT_UI){
@@ -898,33 +529,588 @@
         manifestUrl:'https://github.io',
         buttonRootId:'ton-connect-btn'
       });
+      tonUI.onStatusChange(w=>{
+        document.getElementById('ton-st').textContent=w
+          ?'Подключено: '+w.account.address.slice(0,6)+'...'+w.account.address.slice(-4)
+          :'Tonkeeper / Telegram Wallet · 1 TON ≈ 350 ⭐';
+      });
     }
   }catch(e){}
 
-  async function payWithTon(stars,tonAmount){
-    if(tonUI&&tonUI.connected){
-      try{
-        const nano=String(Math.round(parseFloat(tonAmount)*1e9));
-        await tonUI.sendTransaction({
-          validUntil:Math.floor(Date.now()/1000)+300,
-          messages:[{address:MY_TON_WALLET,amount:nano}]
-        });
-        bal+=stars;playWin();fireConfetti();draw();
-        toast(`✅ Оплата ${tonAmount} TON прошла! +${stars} ⭐`);
-      }catch(e){
-        toast('Транзакция отменена в кошельке');
-      }
+  // ЭТАП 19: Уведомления, навигация и обновление интерфейса
+  let toastT=null;
+  function toast(msg){
+    const el=document.getElementById('toast');
+    el.textContent=msg;el.style.display='block';
+    clearTimeout(toastT);
+    toastT=setTimeout(()=>el.style.display='none',2600);
+  }
+
+  function nav(id,btn){
+    playClick();
+    document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+    const target=document.getElementById('s-'+id);
+    if(target)target.classList.add('on');
+    if(btn){
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+    }
+    if(id==='up')renderUpgrade();
+    if(id==='prof')renderProfile();
+    if(id==='top')renderTop();
+  }
+
+  function addXP(v){
+    S.xp+=Math.max(1,Math.round(v));
+  }
+
+  function renderAll(){
+    save();
+    document.getElementById('bal').textContent=S.bal;
+    document.getElementById('p-bal').textContent=S.bal;
+    document.getElementById('f-cnt').textContent=S.freeCases;
+    document.getElementById('rcnt').textContent=S.refs;
+
+    let cur=RANKS[0],nxt=RANKS[1];
+    for(let i=0;i<RANKS.length;i++){
+      if(S.xp>=RANKS[i].xp){cur=RANKS[i];nxt=RANKS[i+1]||null;}
+    }
+    document.getElementById('top-lvl').textContent=cur.lvl;
+    document.getElementById('p-lvl').textContent=cur.lvl;
+    document.getElementById('lvl-num').textContent=cur.lvl;
+    document.getElementById('lvl-n2').textContent=cur.lvl;
+    document.getElementById('rank-name').textContent=cur.name[0]+cur.name.slice(1).toLowerCase();
+    document.getElementById('rank-title').textContent=cur.name;
+    document.getElementById('rb-val').textContent=cur.rb;
+    document.getElementById('cb-val').textContent=cur.cb;
+
+    if(nxt){
+      const pct=Math.min(100,Math.max(5,((S.xp-cur.xp)/(nxt.xp-cur.xp))*100));
+      document.getElementById('xp-bar').style.width=pct+'%';
+      document.getElementById('xp-left').textContent=(nxt.xp-S.xp)+' ⭐';
     }else{
-      toast('Сначала подключите TON-кошелёк кнопкой выше!');
+      document.getElementById('xp-bar').style.width='100%';
+      document.getElementById('xp-left').textContent='0 ⭐ (Макс.)';
+    }
+    renderProfile();
+  }
+
+  // ЭТАП 20: Live-лента дропов и онлайн
+  const liveBar=document.getElementById('live-bar');
+  function pushLive(gid){
+    const g=GIFTS[gid];
+    const d=document.createElement('div');
+    d.className='live-item';
+    d.innerHTML=`<span style="font-size:24px">${g.ico}</span><small>${g.price} ⭐</small>`;
+    if(liveBar.children.length>1)liveBar.insertBefore(d,liveBar.children[1]);
+    else liveBar.appendChild(d);
+    if(liveBar.children.length>14)liveBar.lastChild.remove();
+  }
+  liveBar.innerHTML=`<div class="live-tag"><div class="live-dot"></div>LIVE</div>`;
+  [2,4,1,6,3,8,5,0].forEach(id=>pushLive(id));
+  setInterval(()=>{
+    const pool=[0,1,2,3,4,5,6,7,8,9,10];
+    pushLive(pool[Math.floor(Math.random()*pool.length)]);
+    document.getElementById('onl').textContent=68+Math.floor(Math.random()*22);
+  },4200);
+  // ЭТАП 21: Каталог кейсов и рулетка открытия
+  let curCat='all',curCase=null,busy=false;
+  function setCat(c,el){
+    playClick();curCat=c;
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('on'));
+    el.classList.add('on');
+    renderCases();
+  }
+  function renderCases(){
+    const grid=document.getElementById('cases-grid');
+    grid.innerHTML='';
+    CASES.filter(c=>c.id>0&&(curCat==='all'||c.cat===curCat)).forEach(c=>{
+      const d=document.createElement('div');
+      d.className='game-card';
+      d.onclick=()=>openM(c.id);
+      d.innerHTML=`<div style="font-size:44px;margin:4px 0" class="float">${c.ico}</div>
+        <b style="font-size:13px;display:block;margin-bottom:6px">${c.name}</b>
+        <button class="btn-gold" style="width:100%">${c.price} ⭐</button>`;
+      grid.appendChild(d);
+    });
+  }
+  renderCases();
+
+  function pickWeighted(pool){
+    const items=pool.map(id=>GIFTS[id]);
+    const sum=items.reduce((a,b)=>a+b.ch,0);
+    let r=Math.random()*sum;
+    for(const it of items){
+      if(r<it.ch)return it;
+      r-=it.ch;
+    }
+    return items[0];
+  }
+
+  function openM(cid){
+    if(busy)return;
+    playClick();
+    curCase=CASES.find(c=>c.id===cid);
+    document.getElementById('mtitle').textContent=curCase.name;
+    document.getElementById('mres').textContent='';
+    const btn=document.getElementById('spinBtn');
+    btn.disabled=false;
+    btn.textContent=curCase.price===0?`Открыть бесплатно (${S.freeCases})`:`Открыть за ${curCase.price} ⭐`;
+
+    const drops=document.getElementById('case-drops');
+    const items=curCase.pool.map(id=>GIFTS[id]);
+    const totalW=items.reduce((a,b)=>a+b.ch,0);
+    drops.innerHTML=items.map(g=>`
+      <div class="drop-it">
+        <span class="drop-ch">${((g.ch/totalW)*100).toFixed(1)}%</span>
+        <div style="font-size:24px;margin:4px 0">${g.ico}</div>
+        <b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g.name}</b>
+        <span class="gold">${g.price} ⭐</span>
+      </div>`).join('');
+
+    fillTrack(curCase.pool);
+    document.getElementById('mod').classList.add('on');
+  }
+
+  function fillTrack(pool,winGift=null){
+    const tr=document.getElementById('track');
+    tr.style.transition='none';
+    tr.style.transform='translateX(0px)';
+    let html='';
+    for(let i=0;i<36;i++){
+      const g=(i===28&&winGift)?winGift:GIFTS[pool[Math.floor(Math.random()*pool.length)]];
+      html+=`<div class="slot" id="sl-${i}"><span style="font-size:26px">${g.ico}</span><b>${g.price} ⭐</b></div>`;
+    }
+    tr.innerHTML=html;
+  }
+
+  function spin(){
+    if(busy||!curCase)return;
+    if(curCase.price===0){
+      if(S.freeCases<=0)return toast('Нет бесплатных кейсов! Пригласите друга 🎁');
+      S.freeCases--;
+    }else{
+      if(S.bal<curCase.price)return toast('Недостаточно звёзд ⭐');
+      S.bal-=curCase.price;
+      addXP(curCase.price);
+    }
+    busy=true;
+    document.getElementById('spinBtn').disabled=true;
+    document.getElementById('mres').textContent='Крутим рулетку...';
+    renderAll();
+
+    const win=pickWeighted(curCase.pool);
+    fillTrack(curCase.pool,win);
+
+    const tr=document.getElementById('track');
+    const wrapW=tr.parentElement.offsetWidth;
+    const slotW=70;
+    const targetX=(28*slotW)-(wrapW/2)+32+(Math.random()*24-12);
+
+    let ticks=0;
+    const tickIv=setInterval(()=>{playTick();if(++ticks>22)clearInterval(tickIv);},120);
+
+    requestAnimationFrame(()=>{
+      tr.style.transition='transform 3.2s cubic-bezier(.12,.85,.22,1)';
+      tr.style.transform=`translateX(-${targetX}px)`;
+    });
+
+    setTimeout(()=>{
+      clearInterval(tickIv);
+      busy=false;
+      document.getElementById('sl-28').classList.add('win-slot');
+      S.inv.push(win.id);
+      pushLive(win.id);
+      playWin();
+      boomConfetti();
+      document.getElementById('mres').textContent=`🎉 Выпало: ${win.ico} ${win.name} (${win.price} ⭐)!`;
+      const btn=document.getElementById('spinBtn');
+      btn.disabled=false;
+      btn.textContent=curCase.price===0?`Открыть ещё (${S.freeCases})`:`Открыть ещё за ${curCase.price} ⭐`;
+      renderAll();
+    },3300);
+  }
+
+  // ЭТАП 22: Апгрейд подарков (Апгрейд 2.0)
+  let upMode='star',selInvIdx=-1,trgGiftId=4,upBusy=false;
+
+  function setUpMode(m,btn){
+    if(upBusy)return;
+    playClick();upMode=m;
+    document.getElementById('um-star').classList.toggle('on',m==='star');
+    document.getElementById('um-inv').classList.toggle('on',m==='inv');
+    document.getElementById('up-star-wrap').style.display=m==='star'?'block':'none';
+    document.getElementById('up-inv-wrap').style.display=m==='inv'?'block':'none';
+    if(m==='inv'&&S.inv.length>0&&selInvIdx<0)selInvIdx=0;
+    renderUpgrade();
+  }
+
+  function setQuickBet(k){
+    playClick();
+    const v=Math.max(5,Math.floor(S.bal*k));
+    document.getElementById('up-bet').value=v;
+    calcUp();
+  }
+
+  function renderUpgrade(){
+    const invBox=document.getElementById('up-inv-list');
+    if(S.inv.length===0){
+      invBox.innerHTML='<small style="grid-column:1/-1;color:#94a3b8;padding:10px">Инвентарь пуст</small>';
+      selInvIdx=-1;
+    }else{
+      if(selInvIdx>=S.inv.length)selInvIdx=0;
+      invBox.innerHTML=S.inv.map((gid,idx)=>{
+        const g=GIFTS[gid];
+        return `<div class="game-card ${idx===selInvIdx?'sel':''}" style="padding:6px" onclick="selInvIdx=${idx};playClick();renderUpgrade()">
+          <div style="font-size:22px">${g.ico}</div>
+          <b style="font-size:9px;display:block">${g.name}</b>
+          <small class="gold">${g.price} ⭐</small>
+        </div>`;
+      }).join('');
+    }
+
+    const trgBox=document.getElementById('up-trg-list');
+    trgBox.innerHTML=GIFTS.map(g=>`
+      <div class="game-card ${g.id===trgGiftId?'sel':''}" style="padding:6px" onclick="trgGiftId=${g.id};playClick();calcUp();renderUpgrade()">
+        <div style="font-size:22px">${g.ico}</div>
+        <b style="font-size:9px;display:block">${g.name}</b>
+        <small style="color:#38bdf8;font-weight:800">${g.price} ⭐</small>
+      </div>`).join('');
+
+    calcUp();
+  }
+
+  function calcUp(){
+    const trg=GIFTS[trgGiftId];
+    let betVal=0,fromTxt='';
+    if(upMode==='star'){
+      betVal=Math.max(1,Number(document.getElementById('up-bet').value)||0);
+      fromTxt=betVal+' ⭐';
+    }else{
+      if(selInvIdx>=0&&S.inv[selInvIdx]!==undefined){
+        const fg=GIFTS[S.inv[selInvIdx]];
+        betVal=fg.price;
+        fromTxt=`${fg.ico} ${fg.name} (${fg.price} ⭐)`;
+      }else{
+        fromTxt='Не выбран';
+      }
+    }
+    document.getElementById('up-from-txt').textContent=fromTxt;
+    document.getElementById('up-to-txt').textContent=`${trg.ico} ${trg.name} (${trg.price} ⭐)`;
+
+    let ch=0,mult=0;
+    if(betVal>0&&betVal<trg.price){
+      mult=trg.price/betVal;
+      ch=Math.min(80,Math.max(1,(betVal/trg.price)*95));
+    }
+    document.getElementById('up-ch').textContent=ch.toFixed(1).replace('.',',')+'%';
+    document.getElementById('up-x').textContent='×'+mult.toFixed(2);
+    document.getElementById('arc').style.setProperty('--p',ch+'%');
+    return {betVal,trg,ch};
+  }
+
+  let curRot=0;
+  function doUpgrade(){
+    if(upBusy)return;
+    const {betVal,trg,ch}=calcUp();
+    if(betVal<=0)return toast('Укажите ставку!');
+    if(betVal>=trg.price)return toast('Цель должна быть дороже ставки!');
+
+    if(upMode==='star'){
+      if(S.bal<betVal)return toast('Недостаточно звёзд ⭐');
+      S.bal-=betVal;
+      addXP(betVal);
+    }else{
+      if(selInvIdx<0||S.inv[selInvIdx]===undefined)return toast('Выберите подарок из инвентаря');
+      S.inv.splice(selInvIdx,1);
+      selInvIdx=-1;
+      addXP(betVal);
+    }
+
+    upBusy=true;
+    document.getElementById('ubtn').disabled=true;
+    renderAll();
+
+    const roll=Math.random()*100;
+    const win=roll<ch;
+    const targetDeg=(roll/100)*360;
+    curRot+=1440+(targetDeg-(curRot%360)+360)%360;
+
+    const ptr=document.getElementById('aptr');
+    ptr.style.transition='transform 2.5s cubic-bezier(.12,.85,.22,1)';
+    ptr.style.transform=`rotate(${curRot}deg)`;
+    playTick();
+
+    setTimeout(()=>{
+      upBusy=false;
+      document.getElementById('ubtn').disabled=false;
+      if(win){
+        S.inv.push(trg.id);
+        pushLive(trg.id);
+        playWin();
+        boomConfetti();
+        toast(`🎉 Успех! Вы получили ${trg.ico} ${trg.name}!`);
+      }else{
+        playLose();
+        toast('💔 Не повезло! Попробуйте ещё раз');
+      }
+      renderUpgrade();
+      renderAll();
+    },2600);
+  }
+  // ЭТАП 23: Мини-игра Сапёр 3×3
+  let mState={on:false,bet:0,mult:1,bomb:-1,opened:[]};
+  function renderMinesGrid(){
+    const g=document.getElementById('mgrid');
+    g.innerHTML='';
+    for(let i=0;i<9;i++){
+      const c=document.createElement('div');
+      c.className='mcell';
+      if(mState.opened.includes(i)){
+        c.classList.add('open');c.textContent='💎';
+      }else if(!mState.on&&mState.bomb===i){
+        c.classList.add('boom');c.textContent='💣';
+      }else{
+        c.textContent='❄️';
+      }
+      c.onclick=()=>clickMine(i);
+      g.appendChild(c);
+    }
+  }
+  function startMines(){
+    const bet=Math.floor(Number(document.getElementById('mbet').value)||0);
+    if(bet<5)return toast('Минимальная ставка 5 ⭐');
+    if(S.bal<bet)return toast('Недостаточно звёзд ⭐');
+    S.bal-=bet;addXP(bet);
+    mState={on:true,bet,mult:1,bomb:Math.floor(Math.random()*9),opened:[]};
+    document.getElementById('mmult').textContent='Множитель: 1.00x';
+    document.getElementById('mstart').style.display='none';
+    document.getElementById('mcash').style.display='block';
+    document.getElementById('mcash').textContent=`Забрать ${bet} ⭐`;
+    playClick();renderAll();renderMinesGrid();
+  }
+  function clickMine(i){
+    if(!mState.on||mState.opened.includes(i))return;
+    if(i===mState.bomb){
+      mState.on=false;
+      playLose();
+      toast('💥 Бум! Вы попали на мину');
+      document.getElementById('mstart').style.display='block';
+      document.getElementById('mcash').style.display='none';
+      renderMinesGrid();
+    }else{
+      mState.opened.push(i);
+      mState.mult=+(mState.mult*1.16).toFixed(2);
+      const winSum=Math.round(mState.bet*mState.mult);
+      document.getElementById('mmult').textContent=`Множитель: ${mState.mult}x`;
+      document.getElementById('mcash').textContent=`Забрать ${winSum} ⭐`;
+      playCoin();
+      renderMinesGrid();
+      if(mState.opened.length===8)cashMines();
+    }
+  }
+  function cashMines(){
+    if(!mState.on)return;
+    const winSum=Math.round(mState.bet*mState.mult);
+    mState.on=false;
+    S.bal+=winSum;
+    playWin();boomConfetti();
+    toast(`🎉 Вы забрали ${winSum} ⭐!`);
+    document.getElementById('mstart').style.display='block';
+    document.getElementById('mcash').style.display='none';
+    renderAll();renderMinesGrid();
+  }
+  renderMinesGrid();
+
+  // ЭТАП 24: Мини-игра Crash Rocket
+  let cState={on:false,bet:0,mult:1.00,crashAt:0,iv:null};
+  function toggleCrash(){
+    if(!cState.on){
+      const bet=Math.floor(Number(document.getElementById('cbet').value)||0);
+      if(bet<5)return toast('Минимальная ставка 5 ⭐');
+      if(S.bal<bet)return toast('Недостаточно звёзд ⭐');
+      S.bal-=bet;addXP(bet);renderAll();
+
+      const crashAt=Math.random()<0.12?1.02:+(1.15+Math.random()*3.8).toFixed(2);
+      cState={on:true,bet,mult:1.00,crashAt,iv:null};
+      const rkt=document.getElementById('crocket');
+      rkt.textContent='🚀';rkt.classList.add('active');
+      document.getElementById('cstatus').textContent='Ракета летит! Успейте забрать выигрыш';
+      const btn=document.getElementById('cbtn');
+      btn.textContent=`Забрать ${bet} ⭐`;
+
+      cState.iv=setInterval(()=>{
+        cState.mult=+(cState.mult+0.03).toFixed(2);
+        document.getElementById('cmult').textContent=cState.mult.toFixed(2)+'x';
+        btn.textContent=`Забрать ${Math.round(cState.bet*cState.mult)} ⭐`;
+        if(cState.mult>=cState.crashAt){
+          clearInterval(cState.iv);
+          cState.on=false;
+          rkt.classList.remove('active');
+          rkt.textContent='💥';
+          document.getElementById('cstatus').textContent=`Ракета взорвалась на ${cState.crashAt}x`;
+          btn.textContent='Старт';
+          playLose();
+        }
+      },90);
+    }else{
+      clearInterval(cState.iv);
+      cState.on=false;
+      const win=Math.round(cState.bet*cState.mult);
+      S.bal+=win;
+      const rkt=document.getElementById('crocket');
+      rkt.classList.remove('active');
+      document.getElementById('cstatus').textContent=`Вы успели! Выигрыш: +${win} ⭐`;
+      document.getElementById('cbtn').textContent='Старт';
+      playWin();boomConfetti();
+      toast(`🚀 Вы забрали ${win} ⭐ (${cState.mult}x)!`);
+      renderAll();
     }
   }
 
-  setInterval(()=>{
-    const el=document.getElementById('onl');
-    if(el)el.textContent=Math.max(48,Math.min(142,(+el.textContent||74)+(Math.floor(Math.random()*5)-2)));
-  },4000);
+  // ЭТАП 25: Профиль, продажа/отправка подарков, магазин TON, бонусы и топ
+  let sendIdx=-1;
+  function renderProfile(){
+    document.getElementById('inv-cnt').textContent=S.inv.length;
+    const grid=document.getElementById('inv-grid');
+    if(S.inv.length===0){
+      grid.innerHTML='<small style="grid-column:1/-1;color:#94a3b8;text-align:center;padding:12px">Подарков пока нет — откройте кейс 🎁</small>';
+    }else{
+      grid.innerHTML=S.inv.map((gid,i)=>{
+        const g=GIFTS[gid];
+        return `<div class="game-card" style="padding:8px">
+          <div style="font-size:28px">${g.ico}</div>
+          <b style="font-size:10px;display:block;margin:2px 0">${g.name}</b>
+          <small class="gold">${g.price} ⭐</small>
+          <div class="inv-acts">
+            <button class="btn-gold" onclick="sellGift(${i})">Продать</button>
+            <button class="btn-outline" onclick="openSend(${i})">📤</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
 
-  draw();
+    const txBox=document.getElementById('tx-list');
+    if(S.tx.length>0){
+      txBox.innerHTML=S.tx.slice(0,6).map(t=>`
+        <div class="tx-row"><span>${t.ico} ${t.name} ➔ <b>${t.to}</b></span><small style="color:#94a3b8">${t.time}</small></div>
+      `).join('');
+    }
+  }
+
+  function sellGift(i){
+    const g=GIFTS[S.inv[i]];
+    S.inv.splice(i,1);
+    S.bal+=g.price;
+    playCoin();
+    toast(`Продано: ${g.ico} ${g.name} (+${g.price} ⭐)`);
+    renderAll();
+  }
+
+  function openSend(i){
+    sendIdx=i;
+    const g=GIFTS[S.inv[i]];
+    document.getElementById('send-preview').innerHTML=`<div style="font-size:44px">${g.ico}</div><b>${g.name}</b> · <span class="gold">${g.price} ⭐</span>`;
+    document.getElementById('send-user').value='';
+    document.getElementById('sendMod').classList.add('on');
+  }
+
+  function confirmSend(){
+    const to=document.getElementById('send-user').value.trim();
+    if(!to||!to.startsWith('@'))return toast('Введите корректный @username');
+    const g=GIFTS[S.inv[sendIdx]];
+    S.inv.splice(sendIdx,1);
+    S.tx.unshift({ico:g.ico,name:g.name,to,time:new Date().toLocaleTimeString().slice(0,5)});
+    document.getElementById('sendMod').classList.remove('on');
+    playWin();
+    toast(`Подарок ${g.ico} отправлен пользователю ${to}!`);
+    renderAll();
+  }
+
+  // Магазин TON
+  document.getElementById('shop-grid').innerHTML=SHOP_PACKS.map(p=>`
+    <div class="game-card" onclick="buyPack(${p.stars},${p.ton})">
+      <span class="cnt" style="color:#fde047">${p.tag}</span>
+      <div style="font-size:30px;margin:4px 0">⭐</div>
+      <b style="font-size:16px;display:block;margin-bottom:6px">${p.stars} ⭐</b>
+      <button class="btn-ton" style="width:100%">${p.ton.toFixed(2)} TON</button>
+    </div>`).join('');
+
+  async function buyPack(stars,ton){
+    playClick();
+    if(!tonUI||!tonUI.connected){
+      return toast('Сначала подключите TON кошелёк вверху экрана 💎');
+    }
+    try{
+      await tonUI.sendTransaction({
+        validUntil:Math.floor(Date.now()/1000)+300,
+        messages:[{address:'UQAgu6bszbPuCS30xRTkhlNi6yCdin9tlGAt4c6wPyDCrCsr',amount:String(Math.round(ton*1e9))}]
+      });
+      S.bal+=stars;
+      playWin();boomConfetti();
+      toast(`✅ Оплата прошла! Начислено +${stars} ⭐`);
+      renderAll();
+    }catch(e){
+      toast('Транзакция отменена');
+    }
+  }
+
+  // Промокоды, ежедневный бонус и рефералы
+  function usePromo(){
+    const code=document.getElementById('promo-in').value.trim().toUpperCase();
+    if(!code)return toast('Введите промокод');
+    if(S.promos.includes(code))return toast('Этот промокод уже активирован');
+    const rewards={NEWYEAR27:150,SNOW2027:100,MIXAP:75};
+    if(!rewards[code])return toast('Неверный промокод');
+    S.promos.push(code);
+    S.bal+=rewards[code];
+    document.getElementById('promo-in').value='';
+    playWin();boomConfetti();
+    toast(`🎉 Промокод активирован! +${rewards[code]} ⭐`);
+    renderAll();
+  }
+
+  function claimDaily(){
+    const now=Date.now();
+    if(now-S.lastDaily<86400000)return toast('Вы уже забирали подарок сегодня!');
+    S.lastDaily=now;
+    S.bal+=35;
+    playWin();boomConfetti();
+    toast('🎄 Получен новогодний подарок: +35 ⭐!');
+    renderAll();
+  }
+
+  function inviteFriend(){
+    S.refs++;
+    S.freeCases++;
+    playCoin();
+    toast('🎁 Друг засчитан! +1 Бесплатный кейс');
+    renderAll();
+  }
+
+  // Лидерборд
+  function renderTop(){
+    const bots=[
+      {name:'CryptoSanta',xp:48200},
+      {name:'DurovFan_27',xp:31500},
+      {name:'TonWhale',xp:19400},
+      {name:'SnowQueen',xp:9800},
+      {name:'GiftHunter',xp:3200}
+    ];
+    const meName=document.getElementById('uname').textContent;
+    const all=[...bots,{name:meName+' (Вы)',xp:S.xp,me:true}].sort((a,b)=>b.xp-a.xp);
+    const myPos=all.findIndex(x=>x.me)+1;
+    document.getElementById('my-rank').textContent='#'+myPos;
+    document.getElementById('my-xp-top').textContent=S.xp+' ⭐';
+
+    document.getElementById('lb-list').innerHTML=all.map((u,idx)=>`
+      <div class="lb-row ${u.me?'me':''}">
+        <div><span class="lb-rank r${idx+1}">${idx+1}</span><b>${u.name}</b></div>
+        <span class="gold">${u.xp} ⭐</span>
+      </div>`).join('');
+  }
+
+  renderAll();
 </script>
 </body>
 </html>
