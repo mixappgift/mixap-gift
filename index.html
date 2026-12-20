@@ -525,10 +525,11 @@
   let tonUI=null;
   try{
     if(window.TON_CONNECT_UI){
-          tonUI=new TON_CONNECT_UI.TonConnectUI({
-        manifestUrl:['https:/','vt2768789-crypto.github.io','mixap-gift','tonconnect-manifest.json?v=2'].join('/'),
-        buttonRootId:'ton-connect-btn'
-      });
+         tonUI=new TON_CONNECT_UI.TonConnectUI({
+  manifestUrl:['https:/','mixappgift.github.io','mixap-gift','tonconnect-manifest.json?v=3'].join('/'),
+  buttonRootId:'ton-connect-btn'
+});
+
       tonUI.onStatusChange(w=>{
         document.getElementById('ton-st').textContent=w
           ?'Подключено: '+w.account.address.slice(0,6)+'...'+w.account.address.slice(-4)
