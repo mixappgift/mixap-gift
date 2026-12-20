@@ -122,7 +122,208 @@
   .nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(10,15,28,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(56,189,248,.22);display:flex;padding:6px 6px 14px;gap:4px}
   .nav button{flex:1;background:none;border:none;color:#94a3b8;font-weight:700;font-size:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:12px;cursor:pointer;transition:.2s}.nav button.on{color:#fde047;background:rgba(253,224,71,.14);transform:translateY(-2px)}
   .sec{display:none}.sec.on{display:block;animation:fadeSlide .28s ease}
-  #toast{position:fixed;top:18px;left:14px;right:14px;background:linear-gradient(90deg,#fde047,#f59e0b);color:#111;padding:11px;border-radius:12px;text-align:center;font-weight:900;font-size:12px;display:none;z-index:1000;box-shadow:0 6px 20px rgba(245,158,11,.45);animation:popIn .25s ease}
+  #toast{position:fixed;top:18px;left:14px;right:14px;background:linear-gradient(90deg,#fde047,#f59e0b);color:#111;padding:11px;border-radius:12px;text-align:center;font-weight:900;font-size:12px;display:none;z-index:1000;box-shadow:0 6px 20px rgba(245,158,11,.45);animation:popIn .25s ease}  /* Анимации вращения и премиум-карточки выбора режимов */
+  @keyframes spinWheel {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes spinReverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes tapeScroll {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(-28px); }
+  }
+
+  .modes-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .mode-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 12px;
+    background: radial-gradient(circle at 50% 10%, rgba(245, 158, 11, 0.22), rgba(13, 19, 34, 0.96) 75%);
+    border: 1px solid rgba(253, 224, 71, 0.35);
+    border-top: 1px solid rgba(253, 224, 71, 0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(245, 158, 11, 0.1);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mode-box:active { transform: scale(0.96); }
+  .mode-box.wide { grid-column: 1 / -1; }
+
+  .mode-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mode-h {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.2px;
+  }
+  .mode-h.sm { font-size: 15px; }
+  .mode-arr {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #140d00;
+    font-weight: 900;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+  }
+  .badge-new {
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 99px;
+    text-transform: uppercase;
+  }
+  .mode-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 5px auto 10px;
+    width: fit-content;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 10px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  /* Внутренности карточки Апгрейда */
+  .up-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .up-slot {
+    flex: 1;
+    height: 92px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 1px solid rgba(253, 224, 71, 0.25);
+  }
+  .up-slot.left { background: linear-gradient(180deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.75)); }
+  .up-slot.right { background: linear-gradient(180deg, rgba(245, 158, 11, 0.28), rgba(15, 23, 42, 0.8)); }
+  .slot-val { font-size: 11px; font-weight: 900; color: #fde047; margin-top: 4px; }
+
+  /* Вращающееся колесо шанса */
+  .spin-ring-box {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .spin-svg {
+    width: 100%;
+    height: 100%;
+    animation: spinWheel 7s linear infinite;
+  }
+  .spin-center {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0d1322;
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fde047;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Вращающаяся / движущаяся лента в карточке Кейсов */
+  .cases-stage {
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    padding: 6px 0;
+    border-radius: 12px;
+    background: rgba(7, 11, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .cases-ptr-t, .cases-ptr-b {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fde047;
+    font-size: 9px;
+    z-index: 3;
+    text-shadow: 0 0 6px #f59e0b;
+  }
+  .cases-ptr-t { top: 0; }
+  .cases-ptr-b { bottom: 0; }
+  .cases-tape {
+    display: flex;
+    gap: 6px;
+    padding: 0 8px;
+    animation: tapeScroll 4.5s ease-in-out infinite;
+  }
+  .c-mini {
+    min-width: 56px;
+    height: 74px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.25), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(253, 224, 71, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .c-mini.blue {
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.9));
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  /* Вращающееся колесо 1CLICK */
+  .oneclick-stage {
+    position: relative;
+    height: 84px;
+    margin-top: 8px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .wheel-1click {
+    width: 136px;
+    height: 136px;
+    margin-bottom: -58px;
+    animation: spinReverse 12s linear infinite;
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35));
+  }
+
 </style>
 </head>
 <body>
@@ -171,19 +372,104 @@
     </div>
     
     <div class="sec-title"><span>🎄 ПРАЗДНИЧНЫЙ ТОП</span><small style="color:#fde047;font-size:11px;cursor:pointer;font-weight:700" onclick="nav('cases',document.getElementById('nbCases'))">Все 8 кейсов ›</small></div>
-    <div class="g2">
-      <div class="game-card" onclick="nav('up',null)">
-        <span class="cnt">● 18</span>
-        <div id="card-up-tgs" style="margin:4px auto 8px" class="float">💎</div>
-        <div style="font-weight:900;font-size:15px;margin-bottom:8px">Апгрейд</div>
-        <button class="btn-gold" style="width:100%">Улучшить</button>
+       <div class="sec-title">
+      <span>🎄 ПРАЗДНИЧНЫЙ ТОП</span>
+      <small style="color:#fde047;font-size:11px;cursor:pointer;font-weight:700" onclick="nav('cases',document.getElementById('nbCases'))">Все 8 кейсов ›</small>
+    </div>
+
+    <div class="modes-showcase">
+      <!-- 1. Широкая карточка АПГРЕЙД с вращающимся кольцом -->
+      <div class="mode-box wide" onclick="nav('up',null)">
+        <span class="cnt" style="position:absolute;top:10px;right:10px;font-size:10px;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:10px;color:#4ade80;font-weight:700">● 18</span>
+        <div class="mode-top">
+          <span class="mode-h">Апгрейд</span>
+          <span class="mode-arr">›</span>
+        </div>
+        <div class="mode-pill">🛒 Со встроенным магазином</div>
+
+        <div class="up-stage">
+          <!-- Левый слот -->
+          <div class="up-slot left">
+            <div style="font-size:32px" class="float">🧢</div>
+            <div class="slot-val">★ 584</div>
+          </div>
+
+          <!-- Вращающийся индикатор шанса -->
+          <div class="spin-ring-box">
+            <svg viewBox="0 0 100 100" class="spin-svg">
+              <circle cx="50" cy="50" r="42" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+              <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="6"/>
+              <circle cx="50" cy="50" r="33" fill="none" stroke="#f59e0b" stroke-width="6"
+                      stroke-dasharray="52 207" stroke-linecap="round"/>
+              <polygon points="86,44 94,41 90,50" fill="#fde047"/>
+            </svg>
+            <div class="spin-center">22%</div>
+          </div>
+
+          <!-- Правый слот (сохраняет ваш id="card-up-tgs" для .tgs анимации) -->
+          <div class="up-slot right">
+            <div id="card-up-tgs" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:32px">💎</div>
+            <div class="slot-val">★ 2 339</div>
+          </div>
+        </div>
       </div>
-      <div class="game-card" onclick="nav('cases',document.getElementById('nbCases'))">
-        <span class="cnt">● 32</span>
-        <div id="card-cs-tgs" style="margin:4px auto 8px;animation-delay:.4s" class="float">🎁</div>
-        <div style="font-weight:900;font-size:15px;margin-bottom:8px">Кейсы</div>
-        <button class="btn-gold" style="width:100%">Открыть</button>
+
+      <!-- 2. Карточка КЕЙСЫ с прокручивающейся рулеткой -->
+      <div class="mode-box" onclick="nav('cases',document.getElementById('nbCases'))">
+        <div class="mode-top">
+          <span class="badge-new">Новое</span>
+          <span class="mode-h sm">Кейсы</span>
+          <span class="mode-arr">›</span>
+        </div>
+
+        <div class="cases-stage">
+          <div class="cases-ptr-t">▼</div>
+          <div class="cases-ptr-b">▲</div>
+          <div class="cases-tape">
+            <div class="c-mini">
+              <!-- Сохраняет ваш id="card-cs-tgs" для .tgs анимации -->
+              <div id="card-cs-tgs" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px">🎁</div>
+              <div class="slot-val" style="font-size:10px">★ 576</div>
+            </div>
+            <div class="c-mini blue">
+              <div style="font-size:24px">⛄</div>
+              <div class="slot-val" style="font-size:10px">★ 580</div>
+            </div>
+            <div class="c-mini">
+              <div style="font-size:24px">👑</div>
+              <div class="slot-val" style="font-size:10px">★ 1200</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- 3. Карточка 1CLICK с плавно вращающимся колесом множителей -->
+      <div class="mode-box" onclick="nav('mines',null)">
+        <div class="mode-top">
+          <span class="mode-h sm">1CLICK</span>
+          <span class="mode-arr">›</span>
+        </div>
+        <div style="text-align:center;font-size:10px;color:#cbd5e1;margin-top:2px">Забирай подарок в 1 клик</div>
+
+        <div class="oneclick-stage">
+          <svg viewBox="0 0 140 140" class="wheel-1click">
+            <circle cx="70" cy="70" r="64" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+            <circle cx="70" cy="70" r="46" fill="none" stroke="rgba(253,224,71,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="70" y1="6" x2="70" y2="134" stroke="rgba(253,224,71,0.25)" stroke-width="1.5"/>
+            <line x1="6" y1="70" x2="134" y2="70" stroke="rgba(253,224,71,0.25)" stroke-width="1.5"/>
+            <line x1="25" y1="25" x2="115" y2="115" stroke="rgba(253,224,71,0.25)" stroke-width="1.5"/>
+            <line x1="115" y1="25" x2="25" y2="115" stroke="rgba(253,224,71,0.25)" stroke-width="1.5"/>
+            <text x="70" y="24" fill="#fde047" font-size="10" font-weight="900" text-anchor="middle">150 ★</text>
+            <text x="116" y="73" fill="#38bdf8" font-size="10" font-weight="900" text-anchor="middle">300 ★</text>
+            <text x="70" y="122" fill="#4ade80" font-size="10" font-weight="900" text-anchor="middle">x2.5</text>
+            <text x="24" y="73" fill="#fde047" font-size="10" font-weight="900" text-anchor="middle">x0.6</text>
+            <circle cx="70" cy="70" r="18" fill="#1e293b" stroke="#fde047" stroke-width="2"/>
+            <text x="70" y="74" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">GO</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
     </div>
     
     <div class="sec-title" style="margin-top:14px"><span>❄️ МИНИ-ИГРЫ</span></div>
