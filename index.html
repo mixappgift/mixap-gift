@@ -398,7 +398,7 @@
   </div>
 <script>
   // ЭТАП 16: Прелоадер, многослойный падающий снег, звуки и конфетти
-  window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),850));
+ setTimeout(()=>document.getElementById('loader').classList.add('hide'),650);  
   const snowLayer=document.getElementById('snow-layer');
   const flakes=['❄','❅','❆','•'];
   for(let i=0;i<36;i++){
@@ -525,8 +525,8 @@
   let tonUI=null;
   try{
     if(window.TON_CONNECT_UI){
-      tonUI=new TON_CONNECT_UI.TonConnectUI({
-        manifestUrl:'https://github.io',
+          tonUI=new TON_CONNECT_UI.TonConnectUI({
+        manifestUrl:['https:/','vt2768789-crypto.github.io','mixap-gift','tonconnect-manifest.json?v=2'].join('/'),
         buttonRootId:'ton-connect-btn'
       });
       tonUI.onStatusChange(w=>{
